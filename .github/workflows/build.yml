@@ -1,4 +1,4 @@
-name: Build Universal Android APK
+name: Build APK (Android 9 to 17)
 
 on:
   push:
@@ -23,35 +23,42 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Build Capacitor Android Project
+      - name: Prepare Web Files and Capacitor Android
         run: |
           mkdir -p www
           cp index.html www/index.html
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-          npx cap init "IOT WiFi" "com.iotwifi.app.v2" --web-dir=www
+          npx cap init "IOT WiFi" "com.iotwifi.smartfiber.a917" --web-dir=www
           npx cap add android
+
+      - name: Configure SDK 28 (Android 9) to 36 (Android 17)
+        run: |
           cd android
           if [ -f "variables.gradle" ]; then
-            sed -i 's/minSdkVersion = [0-9]*/minSdkVersion = 26/g' variables.gradle
+            sed -i 's/minSdkVersion = [0-9]*/minSdkVersion = 28/g' variables.gradle
             sed -i 's/compileSdkVersion = [0-9]*/compileSdkVersion = 36/g' variables.gradle
             sed -i 's/targetSdkVersion = [0-9]*/targetSdkVersion = 36/g' variables.gradle
           fi
-          cd ..
-          npx cap sync android
+          if [ -f "app/build.gradle" ]; then
+            sed -i 's/minSdk [0-9]*/minSdk 28/g' app/build.gradle
+            sed -i 's/compileSdk [0-9]*/compileSdk 36/g' app/build.gradle
+            sed -i 's/targetSdk [0-9]*/targetSdk 36/g' app/build.gradle
+          fi
 
-      - name: Build Signed Release APK
+      - name: Sync Capacitor and Sign Release APK
         run: |
+          npx cap sync android
           cd android
           keytool -genkeypair -v -keystore app/iotwifi-release.keystore -alias iotwifi -keyalg RSA -keysize 2048 -validity 10000 -storepass iotwifi123 -keypass iotwifi123 -dname "CN=IOT WiFi, OU=SmartFiber, O=IOTWiFi, L=Dhaka, ST=Dhaka, C=BD"
           chmod +x gradlew
           ./gradlew assembleRelease
           BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
           $BUILD_TOOLS/zipalign -v -p 4 app/build/outputs/apk/release/app-release-unsigned.apk app/build/outputs/apk/release/app-release-aligned.apk
-          $BUILD_TOOLS/apksigner sign --ks app/iotwifi-release.keystore --ks-pass pass:iotwifi123 --key-pass pass:iotwifi123 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --out app/build/outputs/apk/release/IOT-WiFi-Universal.apk app/build/outputs/apk/release/app-release-aligned.apk
+          $BUILD_TOOLS/apksigner sign --ks app/iotwifi-release.keystore --ks-pass pass:iotwifi123 --key-pass pass:iotwifi123 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --out app/build/outputs/apk/release/IOT-WiFi-Android9-to-17.apk app/build/outputs/apk/release/app-release-aligned.apk
 
-      - name: Upload Universal Signed APK
+      - name: Upload Signed APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: IOT-WiFi-Universal-APK
-          path: android/app/build/outputs/apk/release/IOT-WiFi-Universal.apk
+          name: IOT-WiFi-Android9-to-17
+          path: android/app/build/outputs/apk/release/IOT-WiFi-Android9-to-17.apk
