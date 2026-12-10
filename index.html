@@ -1,1 +1,2277 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#030712">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>IOT-WIFI</title>
 
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', '"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['Orbitron', '"Hind Siliguri"', 'sans-serif'],
+                    },
+                    colors: {
+                        space: { 950: '#030712', 900: '#070d1f', 800: '#0b132b', 700: '#132044' },
+                        cyber: { blue: '#2563eb', cyan: '#06b6d4', glow: '#00e5ff' }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            background-color: #030712;
+            color: #e2e8f0;
+            font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        .cyber-grid {
+            background-image:
+                linear-gradient(to right, rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+            background-size: 44px 44px;
+        }
+        .glass-card {
+            background: rgba(11, 19, 43, 0.92);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+        }
+        .circuit-banner {
+            background-color: #36383b;
+            background-image: url("data:image/svg+xml,%3Csvg width='160' height='120' viewBox='0 0 160 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg stroke='%2352565b' stroke-width='1.5' fill='none'%3E%3Cpath d='M0 20 H40 L55 35 H110 L125 20 H160'/%3E%3Cpath d='M0 50 H30 L45 65 H95 L115 45 H160'/%3E%3Cpath d='M0 85 H50 L65 70 H130 L145 85 H160'/%3E%3Cpath d='M25 0 V30 L40 45 V120'/%3E%3Cpath d='M90 0 V40 L75 55 V120'/%3E%3Cpath d='M135 0 V25 L120 40 V120'/%3E%3Ccircle cx='55' cy='35' r='3' fill='%2352565b'/%3E%3Ccircle cx='95' cy='65' r='3' fill='%2352565b'/%3E%3Ccircle cx='130' cy='70' r='3' fill='%2352565b'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        .pkg-card-exact {
+            background: #081021;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 18px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.2s ease;
+        }
+        .pkg-card-exact.popular {
+            border: 2px solid #00e5ff;
+            box-shadow: 0 0 22px rgba(0, 229, 255, 0.16);
+        }
+        .gw-panel-card {
+            border-radius: 20px;
+            padding: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .gw-bkash-box { background: linear-gradient(135deg, #df136e 0%, #9b0b4b 100%); }
+        .gw-nagad-box { background: linear-gradient(135deg, #ec1c24 0%, #f58220 100%); }
+        .gw-rocket-box { background: linear-gradient(135deg, #8a2be2 0%, #4b1475 100%); }
+        .brand-whatsapp { background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); }
+    </style>
+</head>
+<body class="cyber-grid min-h-screen flex flex-col">
+
+    <div id="toast-container" class="fixed top-14 right-4 z-[95] flex flex-col gap-2 max-w-sm w-full px-3 sm:px-0 pointer-events-none"></div>
+
+    <!-- Top Header: Brand Name IOT-WIFI + App Download -->
+    <header class="sticky top-0 z-40 bg-space-950/92 backdrop-blur-xl border-b border-cyber-cyan/20">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyber-blue to-cyber-glow flex items-center justify-center text-space-950 font-black shrink-0">
+                    <i class="fa-solid fa-wifi text-xs"></i>
+                </div>
+                <div id="hdr-brand-text" class="font-display font-extrabold text-sm sm:text-base text-white flex items-center gap-1.5 truncate">
+                    <span>IOT-<span class="text-cyber-glow">WIFI</span></span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="triggerDirectAppInstall()" title="অ্যাপ ইনস্টল / ডাউনলোড করুন" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-gradient-to-r from-emerald-500 to-cyber-glow text-space-950 flex items-center gap-1.5 shadow hover:opacity-95 transition cursor-pointer">
+                    <i class="fa-solid fa-download"></i>
+                    <span>App ডাউনলোড</span>
+                </button>
+
+                <div id="header-user-controls" class="hidden items-center gap-1.5">
+                    <span id="header-user-email" class="hidden sm:inline-block px-2 py-1 rounded-lg text-[10px] font-mono bg-space-800 border border-cyber-cyan/30 text-cyan-200 max-w-[150px] truncate"></span>
+                    <button type="button" onclick="logoutCustomer()" class="px-2.5 py-1.5 rounded-xl text-[10px] font-bold bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 cursor-pointer">
+                        লগআউট
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. IOT-WIFI CUSTOMER LOGIN SCREEN (ONLY Device Gmail / Google Login Button — No Other Buttons) -->
+    <main id="view-login" class="flex-1 flex items-center justify-center px-4 py-8">
+        <div class="glass-card max-w-md w-full rounded-3xl p-6 sm:p-8 border-cyber-cyan/40 space-y-5">
+            <div class="flex items-start justify-between gap-2 border-b border-slate-800/80 pb-4">
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-cyber-glow flex items-center gap-1.5">
+                        <i class="fa-solid fa-wifi"></i> IOT-WIFI • CUSTOMER ACCESS
+                    </span>
+                    <h1 id="login-heading-text" class="text-2xl font-extrabold text-white mt-1">IOT-WIFI লগইন</h1>
+                    <p class="text-xs text-slate-400 mt-1">লগইন করতে নিচের বাটনে ক্লিক করে আপনার ডিভাইস বা ফোনে থাকা Gmail / Google অ্যাকাউন্ট নির্বাচন করুন।</p>
+                </div>
+                <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                </div>
+            </div>
+
+            <!-- Google One-Tap / GIS Button (if configured) -->
+            <div id="google-gis-customer-container" class="w-full flex justify-center"></div>
+
+            <!-- ONLY BUTTON: Device Gmail / Google Login -->
+            <button type="button" onclick="openPhoneGmailSelector()" class="w-full py-3.5 px-4 rounded-2xl bg-white hover:bg-slate-100 text-slate-900 font-extrabold text-sm flex items-center justify-center gap-3 shadow-lg transition cursor-pointer">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.76-2.4 3.61v3h3.88c2.27-2.09 3.54-5.17 3.54-9.35z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.09C3.23 21.3 7.31 24 12 24z"/>
+                    <path fill="#FBBC05" d="M5.28 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.26C.46 8.22 0 10.05 0 12s.46 3.78 1.26 5.38l4.02-3.09z"/>
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.23 2.7 1.26 6.62l4.02 3.09c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                </svg>
+                <span>ডিভাইসের Gmail / Google দিয়ে লগইন</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- DEVICE / PHONE GMAIL ACCOUNT CHOOSER MODAL (Shows Phone Gmail Accounts; Click Any One to Login) -->
+    <div id="phone-gmail-picker-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white text-slate-900 max-w-sm w-full rounded-3xl p-5 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.76-2.4 3.61v3h3.88c2.27-2.09 3.54-5.17 3.54-9.35z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.09C3.23 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.26C.46 8.22 0 10.05 0 12s.46 3.78 1.26 5.38l4.02-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.23 2.7 1.26 6.62l4.02 3.09c.95-2.85 3.6-4.96 6.72-4.96z"/></svg>
+                    <div>
+                        <h3 class="font-extrabold text-sm text-slate-900">একটি Google / Gmail অ্যাকাউন্ট বেছে নিন</h3>
+                        <p class="text-[10px] text-slate-500">IOT-WIFI কাস্টমার প্যানেলে প্রবেশ করতে</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closePhoneGmailSelector()" class="text-slate-400 hover:text-slate-700 text-xl cursor-pointer">&times;</button>
+            </div>
+
+            <!-- List of Device / Phone Gmail Accounts -->
+            <div id="phone-gmail-picker-list" class="space-y-2 max-h-56 overflow-y-auto"></div>
+
+            <!-- Add / Select Another Device Gmail Account -->
+            <form onsubmit="loginWithNewPhoneGmail(event)" class="pt-2.5 border-t border-slate-200 space-y-2 text-xs">
+                <p class="font-bold text-slate-700">ডিভাইসের অন্য কোনো Gmail অ্যাকাউন্ট ব্যবহার করুন:</p>
+                <input type="text" id="quick-gmail-name" placeholder="আপনার নাম (যেমন: Md. Zakir)" class="w-full px-3 py-2 rounded-xl bg-slate-100 border border-slate-300 text-slate-900">
+                <input type="email" id="quick-gmail-email" autocomplete="email" placeholder="yourname@gmail.com" required class="w-full px-3 py-2 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 font-mono">
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold cursor-pointer">
+                    এই Gmail দিয়ে লগইন করুন
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. CUSTOMER MAIN PANEL -->
+    <section id="view-main-panel" class="hidden flex-1 pt-3 pb-24 sm:pb-10">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-5">
+
+            <!-- Expiry Alert Banner -->
+            <div id="expiry-reminder-banner" class="hidden rounded-2xl p-3.5 bg-amber-500/15 border border-amber-400/50 text-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-triangle-exclamation text-amber-400 text-sm"></i>
+                    <span id="expiry-reminder-text" class="font-bold">আপনার ইন্টারনেট প্যাকেজের মেয়াদ শীঘ্রই শেষ হবে!</span>
+                </div>
+                <button type="button" onclick="document.getElementById('section-order-form').scrollIntoView({behavior:'smooth'})" class="px-3 py-1 rounded-lg bg-amber-400 text-slate-950 font-extrabold text-[11px] cursor-pointer">এখনই রিনিউ করুন</button>
+            </div>
+
+            <!-- Notice Banner -->
+            <div id="global-notice-banner" class="hidden rounded-2xl p-3.5 bg-cyan-500/10 border border-cyan-400/40 text-cyan-100 flex items-start gap-2.5 text-xs">
+                <i class="fa-solid fa-bullhorn text-cyber-glow mt-0.5"></i>
+                <div>
+                    <p class="font-extrabold text-cyber-glow text-[11px] uppercase">IOT-WIFI নোটিশ</p>
+                    <p id="global-notice-text" class="mt-0.5 text-slate-200"></p>
+                </div>
+            </div>
+
+            <!-- Top Row: Customer Profile Card + Payment History & 2-Part Split Description/Video Box -->
+            <div class="grid grid-cols-12 gap-3.5 items-stretch">
+
+                <!-- CUSTOMER PROFILE CARD -->
+                <div class="col-span-12 md:col-span-6 bg-white text-slate-900 rounded-2xl shadow-lg overflow-hidden border border-slate-200 flex flex-col justify-between">
+                    <div class="h-24 circuit-banner relative px-4 pt-3 flex items-start justify-end">
+                        <span id="panel-status-pill" class="mr-auto px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-black/50 text-slate-200 backdrop-blur-sm">Inactive</span>
+                        <button type="button" onclick="openProfileEditModal()" title="প্রোফাইল ও ডকুমেন্ট আপডেট" class="p-1.5 rounded-lg hover:bg-black/25 transition cursor-pointer flex flex-col gap-1.5">
+                            <span class="w-6 h-1 bg-[#e11d48] rounded-full block"></span>
+                            <span class="w-6 h-1 bg-[#e11d48] rounded-full block"></span>
+                            <span class="w-6 h-1 bg-[#e11d48] rounded-full block"></span>
+                        </button>
+                    </div>
+
+                    <div class="px-5 pb-4 -mt-12 relative">
+                        <div class="flex items-end justify-between gap-2">
+                            <div onclick="openProfileEditModal()" class="relative cursor-pointer group">
+                                <img id="panel-user-avatar" src="" alt="Customer Photo" class="hidden w-24 h-24 rounded-full object-cover border-4 border-white shadow-md bg-slate-200">
+                                <div id="panel-user-avatar-fallback" class="w-24 h-24 rounded-full bg-[#cfd6dc] border-4 border-white shadow-md flex items-center justify-center overflow-hidden">
+                                    <svg class="w-16 h-16 text-white mt-3" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"/>
+                                    </svg>
+                                </div>
+                                <span class="absolute bottom-1 right-1 w-6 h-6 rounded-full bg-slate-900 text-white text-[10px] flex items-center justify-center border-2 border-white shadow">
+                                    <i class="fa-solid fa-camera"></i>
+                                </span>
+                            </div>
+                            <span id="panel-user-email" class="font-mono text-[11px] text-slate-500 pb-1 truncate max-w-[200px]">—</span>
+                        </div>
+
+                        <div class="mt-2.5 space-y-0.5">
+                            <h2 id="panel-user-name" class="text-xl font-extrabold text-slate-950 tracking-tight leading-snug">গ্রাহক</h2>
+                            <p class="text-sm text-slate-700 font-medium">ID # <span id="panel-subscriber-id" class="font-semibold text-slate-900">100001</span></p>
+                            <p class="text-sm text-slate-700">Monthly <strong id="panel-monthly-fee" class="font-extrabold text-slate-950">0Taka</strong></p>
+                            <p class="text-sm text-slate-700">Package <strong id="panel-package-name" class="font-extrabold text-slate-950">Default service</strong></p>
+                        </div>
+
+                        <div class="mt-3.5 pt-3 border-t border-slate-200 space-y-1.5 text-sm">
+                            <div class="grid grid-cols-12 items-center">
+                                <span class="col-span-5 text-slate-600">Valid Till</span>
+                                <span class="col-span-1 text-slate-600 font-bold">:</span>
+                                <strong id="panel-valid-till" class="col-span-6 font-extrabold text-slate-900">No Active Plan</strong>
+                            </div>
+                            <div class="grid grid-cols-12 items-center">
+                                <span class="col-span-5 text-slate-600">Available Balance</span>
+                                <span class="col-span-1 text-slate-600 font-bold">:</span>
+                                <strong id="panel-balance" class="col-span-6 font-extrabold text-slate-900">0 Taka</strong>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 px-3 py-2 rounded-xl bg-slate-900 text-white flex items-center justify-between text-[11px]">
+                            <span class="text-cyan-300 font-bold"><i class="fa-solid fa-stopwatch mr-1 text-emerald-400"></i>লাইভ বাকি সময়:</span>
+                            <strong id="panel-live-countdown" class="font-mono text-emerald-300">No Active Plan</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Payment History + 2-Part Split Description & Fullscreen Video Box -->
+                <div class="col-span-12 md:col-span-6 flex flex-col gap-3">
+                    <div class="bg-white text-slate-900 rounded-2xl shadow-md overflow-hidden border border-slate-200">
+                        <div class="bg-slate-100 px-3.5 py-2.5 border-b border-slate-200 flex items-center justify-between">
+                            <span class="text-[11px] font-extrabold text-slate-800 uppercase">PAYMENT HISTORY</span>
+                            <button type="button" onclick="document.getElementById('section-order-form').scrollIntoView({behavior:'smooth'})" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-slate-900 text-white cursor-pointer">+ পেমেন্ট</button>
+                        </div>
+                        <div class="overflow-x-auto max-h-40">
+                            <table class="w-full text-left text-[11px]">
+                                <tbody id="home-payment-history-body" class="divide-y divide-slate-200">
+                                    <tr><td colspan="3" class="py-4 px-3 text-slate-500">কোনো পেমেন্ট নেই</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 2-PART SPLIT DESCRIPTION BOX -->
+                    <div class="bg-white text-slate-900 rounded-2xl shadow-md overflow-hidden border border-emerald-400 flex-1 flex flex-col">
+                        <div class="bg-emerald-50 px-3.5 py-2 border-b border-emerald-200 flex items-center justify-between">
+                            <span id="customer-desc-title" class="text-[11px] font-extrabold text-emerald-800 uppercase flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-play text-rose-600"></i> VIDEO & DESCRIPTION
+                            </span>
+                            <button type="button" onclick="openFullscreenVideoModal()" id="btn-expand-video-hdr" class="hidden px-2 py-0.5 rounded bg-slate-900 text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer">
+                                <i class="fa-solid fa-expand"></i> Fullscreen
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 divide-x-2 divide-emerald-300 flex-1 min-h-[165px]">
+                            <div onclick="openFullscreenVideoModal()" class="relative bg-slate-950 flex flex-col items-center justify-center p-2 cursor-pointer group overflow-hidden">
+                                <div id="desc-left-video-preview" class="w-full h-full flex flex-col items-center justify-center text-center">
+                                    <div class="w-11 h-11 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                                        <i class="fa-solid fa-play text-sm ml-0.5"></i>
+                                    </div>
+                                    <span class="text-[11px] font-extrabold text-white mt-2">ভিডিও দেখুন</span>
+                                    <span class="text-[9px] text-cyan-300">চাপ দিলে Fullscreen হবে</span>
+                                </div>
+                                <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/75 text-white text-[9px] font-bold flex items-center gap-1">
+                                    <i class="fa-solid fa-expand text-cyber-glow"></i> ফুলস্ক্রিন
+                                </span>
+                            </div>
+
+                            <div class="p-3 bg-white flex flex-col justify-between overflow-y-auto max-h-52">
+                                <div id="customer-desc-body" class="text-xs font-bold text-emerald-700 whitespace-pre-line leading-relaxed">কোনো ডিসক্রিপশন নেই</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Tools Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                <a href="https://fast.com" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-3 flex items-center justify-center gap-2 hover:border-cyber-glow transition text-center">
+                    <i class="fa-solid fa-gauge-high text-cyber-glow"></i>
+                    <span class="font-bold text-white">স্পিড টেস্ট</span>
+                </a>
+                <button type="button" onclick="openSupportModal()" class="glass-card rounded-2xl p-3 flex items-center justify-center gap-2 hover:border-amber-400 transition text-center cursor-pointer">
+                    <i class="fa-solid fa-headset text-amber-400"></i>
+                    <span class="font-bold text-white">সাপোর্ট টিকিট</span>
+                </button>
+                <button type="button" onclick="openHelpModal()" class="glass-card rounded-2xl p-3 flex items-center justify-center gap-2 hover:border-emerald-400 transition text-center cursor-pointer">
+                    <i class="fa-solid fa-circle-question text-emerald-400"></i>
+                    <span class="font-bold text-white">হেল্প গাইড</span>
+                </button>
+                <button type="button" onclick="triggerDirectAppInstall()" class="glass-card rounded-2xl p-3 flex items-center justify-center gap-2 border-emerald-400/50 hover:bg-emerald-500/10 transition text-center cursor-pointer">
+                    <i class="fa-solid fa-download text-emerald-400"></i>
+                    <span class="font-extrabold text-emerald-300">অ্যাপ ইনস্টল</span>
+                </button>
+            </div>
+
+            <!-- Packages Section -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-cyan-500/20 text-cyber-glow flex items-center justify-center text-xs"><i class="fa-solid fa-wifi"></i></span>
+                        <h2 id="packages-heading-text" class="text-base sm:text-lg font-extrabold text-white">ইন্টারনেট প্যাকেজসমূহ</h2>
+                        <span id="packages-count-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 border border-slate-700 text-slate-300">5 Plans</span>
+                    </div>
+                </div>
+                <div id="packages-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+            </div>
+
+            <!-- Payment Numbers & Direct App Opener Section -->
+            <div class="space-y-3">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-cyber-glow">IOT-WIFI • মোবাইল ব্যাংকিং</span>
+                    <h2 id="payment-section-heading" class="text-lg sm:text-xl font-extrabold text-white mt-0.5">পেমেন্ট নম্বর ও অ্যাপ ওপেনার</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Open App বাটনে চাপ দিলে নম্বর কপি হয়ে সরাসরি bKash, Nagad বা Rocket অ্যাপ ওপেন হবে।</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- bKash Card -->
+                    <div class="gw-panel-card gw-bkash-box text-white space-y-3.5 shadow-lg">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-10 h-10 rounded-xl bg-white text-[#e2136e] font-extrabold text-sm flex items-center justify-center shadow">bK</div>
+                                <div>
+                                    <div class="font-extrabold text-base leading-tight">bKash</div>
+                                    <div class="text-[11px] text-pink-100">Send Money / Payment</div>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-black/25 text-white">*247#</span>
+                        </div>
+                        <div class="rounded-2xl bg-black/30 border border-white/15 px-3.5 py-3 flex items-center justify-between gap-2">
+                            <div>
+                                <div class="text-[9px] uppercase tracking-wider text-pink-100/80 font-bold">BKASH NUMBER</div>
+                                <div id="display-bkash-num" class="font-mono font-extrabold text-lg text-white mt-0.5">01324214887</div>
+                            </div>
+                            <button type="button" onclick="copyGatewayNumber('bKash')" class="px-3 py-1.5 rounded-xl bg-black/35 hover:bg-black/50 border border-white/15 text-xs font-bold text-white flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-regular fa-copy text-[11px]"></i><span>কপি</span>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" onclick="copyAndOpenGatewayApp('bKash')" class="py-2.5 px-3 rounded-xl bg-[#e91e78] hover:bg-[#ff2b88] border border-pink-300/30 font-extrabold text-xs text-white flex items-center justify-center gap-1.5 shadow cursor-pointer">
+                                <i class="fa-solid fa-mobile-screen-button"></i><span>Open bKash</span>
+                            </button>
+                            <button type="button" onclick="copyAndDialUssd('bKash', '*247#')" class="py-2.5 px-3 rounded-xl bg-[#241226] hover:bg-[#341a37] border border-white/20 font-extrabold text-xs text-white flex items-center justify-center gap-1.5 shadow cursor-pointer">
+                                <i class="fa-solid fa-phone"></i><span>Dial *247#</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Nagad Card -->
+                    <div class="gw-panel-card gw-nagad-box text-white space-y-3.5 shadow-lg">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-10 h-10 rounded-xl bg-white text-[#ec1c24] font-extrabold text-sm flex items-center justify-center shadow">Ng</div>
+                                <div>
+                                    <div class="font-extrabold text-base leading-tight">Nagad</div>
+                                    <div class="text-[11px] text-orange-100">Send Money / Payment</div>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-black/25 text-white">*167#</span>
+                        </div>
+                        <div class="rounded-2xl bg-black/30 border border-white/15 px-3.5 py-3 flex items-center justify-between gap-2">
+                            <div>
+                                <div class="text-[9px] uppercase tracking-wider text-orange-100/80 font-bold">NAGAD NUMBER</div>
+                                <div id="display-nagad-num" class="font-mono font-extrabold text-lg text-white mt-0.5">01324214887</div>
+                            </div>
+                            <button type="button" onclick="copyGatewayNumber('Nagad')" class="px-3 py-1.5 rounded-xl bg-black/35 hover:bg-black/50 border border-white/15 text-xs font-bold text-white flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-regular fa-copy text-[11px]"></i><span>কপি</span>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" onclick="copyAndOpenGatewayApp('Nagad')" class="py-2.5 px-3 rounded-xl bg-[#ff5a14] hover:bg-[#ff6d2e] border border-orange-200/30 font-extrabold text-xs text-white flex items-center justify-center gap-1.5 shadow cursor-pointer">
+                                <i class="fa-solid fa-mobile-screen-button"></i><span>Open Nagad</span>
+                            </button>
+                            <button type="button" onclick="copyAndDialUssd('Nagad', '*167#')" class="py-2.5 px-3 rounded-xl bg-[#291811] hover:bg-[#3a2218] border border-white/20 font-extrabold text-xs text-white flex items-center justify-center gap-1.5 shadow cursor-pointer">
+                                <i class="fa-solid fa-phone"></i><span>Dial *167#</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Rocket Card -->
+                    <div class="gw-panel-card gw-rocket-box text-white space-y-3.5 shadow-lg">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-10 h-10 rounded-xl bg-white text-[#7b1fa2] font-extrabold text-sm flex items-center justify-center shadow">Rk</div>
+                                <div>
+                                    <div class="font-extrabold text-base leading-tight">Rocket</div>
+                                    <div class="text-[11px] text-purple-100">DBBL Mobile Banking</div>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-black/25 text-white">*322#</span>
+                        </div>
+                        <div class="rounded-2xl bg-black/30 border border-white/15 px-3.5 py-3 flex items-center justify-between gap-2">
+                            <div>
+                                <div class="text-[9px] uppercase tracking-wider text-purple-100/80 font-bold">ROCKET NUMBER</div>
+                                <div id="display-rocket-num" class="font-mono font-extrabold text-lg text-white mt-0.5">01324214887</div>
+                            </div>
+                            <button type="button" onclick="copyGatewayNumber('Rocket')" class="px-3 py-1.5 rounded-xl bg-black/35 hover:bg-black/50 border border-white/15 text-xs font-bold text-white flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-regular fa-copy text-[11px]"></i><span>কপি</span>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" onclick="copyAndOpenGatewayApp('Rocket')" class="py-2.5 px-3 rounded-xl bg-[#9c27b0] hover:bg-[#b034c5] border border-purple-200/30 font-extrabold text-xs text-white flex items-center justify-center gap-1.5 shadow cursor-pointer">
+                                <i class="fa-solid fa-mobile-screen-button"></i><span>Open Rocket</span>
+                            </button>
+                            <button type="button" onclick="copyAndDialUssd('Rocket', '*322#')" class="py-2.5 px-3 rounded-xl bg-[#20102d] hover:bg-[#311845] border border-white/20 font-extrabold text-xs text-white flex items-center justify-center gap-1.5 shadow cursor-pointer">
+                                <i class="fa-solid fa-phone"></i><span>Dial *322#</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order & TrxID Form -->
+            <div id="section-order-form" class="glass-card rounded-3xl p-5 sm:p-7 border-cyber-cyan/35 max-w-3xl mx-auto space-y-4">
+                <div>
+                    <span class="text-xs font-bold uppercase text-cyber-glow">IOT-WIFI • TrxID জমা দিন</span>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-white">পেমেন্ট ও অর্ডার ফর্ম</h3>
+                    <p class="text-[11px] text-amber-300 mt-0.5">ট্রানজেকশন পাঠানোর পর Admin Approve না করা পর্যন্ত স্ট্যাটাস Pending দেখাবে।</p>
+                </div>
+                <form onsubmit="submitCustomerOrder(event)" class="space-y-3 text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-slate-300 mb-1">গ্রাহকের নাম <span class="text-rose-400">*</span></label>
+                            <input type="text" id="order-customer-name" required class="w-full px-3.5 py-2.5 rounded-xl bg-space-950 border border-slate-700 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-1">যোগাযোগের নম্বর <span class="text-rose-400">*</span></label>
+                            <input type="tel" id="order-contact-phone" required pattern="^01[3-9][0-9]{8}$" placeholder="017XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-space-950 border border-slate-700 text-white font-mono">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-slate-300 mb-1">প্যাকেজ বা পেমেন্ট ধরন <span class="text-rose-400">*</span></label>
+                            <select id="order-package-select" onchange="syncOrderAmount()" class="w-full px-3.5 py-2.5 rounded-xl bg-space-950 border border-slate-700 text-white"></select>
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-1">পেমেন্ট মাধ্যম <span class="text-rose-400">*</span></label>
+                            <select id="order-gateway-select" class="w-full px-3.5 py-2.5 rounded-xl bg-space-950 border border-slate-700 text-white"></select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-slate-300 mb-1">Sender নম্বর <span class="text-rose-400">*</span></label>
+                            <input type="tel" id="order-sender-phone" required pattern="^01[3-9][0-9]{8}$" placeholder="017XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-space-950 border border-slate-700 text-white font-mono">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 mb-1">টাকার পরিমাণ (৳) <span id="custom-amt-hint" class="text-[10px] text-amber-300 hidden">(নিজে লিখুন)</span></label>
+                            <input type="number" id="order-amount" min="10" required readonly class="w-full px-3.5 py-2.5 rounded-xl bg-space-900 border border-slate-700 text-cyber-glow font-extrabold">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-slate-300 mb-1">Transaction ID (TrxID) <span class="text-rose-400">*</span></label>
+                        <input type="text" id="order-trxid" required minlength="6" maxlength="25" placeholder="9XK4M2P8L1" class="w-full px-3.5 py-2.5 rounded-xl bg-space-950 border border-slate-700 text-white font-mono uppercase">
+                    </div>
+
+                    <div class="p-3 rounded-2xl bg-space-950 border border-cyber-cyan/25 space-y-2">
+                        <label class="block text-cyan-200 font-bold text-xs">পেমেন্ট স্ক্রিনশট আপলোড (ঐচ্ছিক)</label>
+                        <input type="file" id="order-screenshot-input" accept="image/*" onchange="handleOrderScreenshotSelected(event)" class="w-full px-2.5 py-2 rounded-xl bg-space-900 border border-slate-700 text-slate-300 text-[11px]">
+                        <div id="order-screenshot-preview-box" class="hidden pt-1 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5">
+                                <img id="order-screenshot-preview-img" src="" alt="Screenshot Preview" class="w-14 h-14 object-cover rounded-lg border border-slate-700">
+                                <span class="text-[11px] text-emerald-300 font-bold">স্ক্রিনশট সংযুক্ত হয়েছে</span>
+                            </div>
+                            <button type="button" onclick="clearPendingScreenshot()" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 font-bold text-[10px] cursor-pointer">মুছুন</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-xl text-sm font-extrabold bg-gradient-to-r from-cyber-blue to-cyber-glow text-space-950 cursor-pointer">
+                        অর্ডার ও TrxID সাবমিট করুন
+                    </button>
+                </form>
+            </div>
+
+            <!-- Customer Support Tickets Status List -->
+            <div id="customer-tickets-card" class="hidden glass-card rounded-3xl p-5 border-amber-400/30 max-w-3xl mx-auto space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-extrabold text-white"><i class="fa-solid fa-ticket text-amber-400 mr-1.5"></i>আপনার সাপোর্ট টিকিটসমূহ</h3>
+                    <button type="button" onclick="openSupportModal()" class="px-2.5 py-1 rounded-lg bg-amber-400 text-space-950 font-extrabold text-[10px] cursor-pointer">+ নতুন টিকিট</button>
+                </div>
+                <div id="customer-tickets-list" class="space-y-2 text-xs"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FULLSCREEN VIDEO PLAYER MODAL -->
+    <div id="fullscreen-video-modal" class="hidden fixed inset-0 z-[80] bg-black flex flex-col">
+        <div class="flex items-center justify-between px-4 py-3 bg-slate-950/90 border-b border-slate-800">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-play text-rose-500"></i>
+                <span id="fs-video-title" class="text-xs sm:text-sm font-extrabold text-white">IOT-WIFI গাইড ভিডিও</span>
+            </div>
+            <button type="button" onclick="closeFullscreenVideoModal()" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white font-extrabold text-xs flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-compress"></i> বন্ধ করুন
+            </button>
+        </div>
+        <div id="fs-video-container" class="flex-1 w-full h-full flex items-center justify-center bg-black p-2"></div>
+    </div>
+
+    <!-- PACKAGE PAYMENT METHOD POPUP MODAL -->
+    <div id="package-payment-popup" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3.5 overflow-y-auto">
+        <div class="w-full max-w-md rounded-[26px] bg-[#080f21] border border-cyan-400/35 shadow-[0_0_40px_rgba(6,182,212,0.2)] p-4 sm:p-5 text-white space-y-4 my-auto">
+            <div class="flex items-start justify-between gap-2">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 uppercase">IOT-WIFI • নির্বাচিত প্যাকেজ</span>
+                    <div class="flex items-baseline justify-between gap-3 mt-1.5">
+                        <h3 id="popup-pkg-title" class="text-xl sm:text-2xl font-extrabold text-white">7 Mbps Fiber</h3>
+                        <div class="text-right">
+                            <span id="popup-pkg-price" class="text-xl sm:text-2xl font-extrabold text-cyber-glow font-mono">৳200</span>
+                            <span class="text-xs text-slate-400">/মাস</span>
+                        </div>
+                    </div>
+                    <p id="popup-pkg-desc" class="text-xs text-slate-400 mt-0.5">স্মুথ HD ভিডিও স্ট্রিমিং • ৩০ দিন মেয়াদ</p>
+                </div>
+                <button type="button" onclick="closePackagePaymentPopup()" class="w-8 h-8 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-base shrink-0 cursor-pointer">&times;</button>
+            </div>
+
+            <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-slate-200">পেমেন্ট অপশন</span>
+                    <span class="text-[11px] text-slate-400">মেথড সিলেক্ট করুন</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2.5">
+                    <button type="button" id="popup-gw-btn-bKash" onclick="selectPopupGateway('bKash')" class="p-3 rounded-2xl bg-[#121a30] border-2 border-[#e2136e] flex flex-col items-center gap-1.5 transition cursor-pointer">
+                        <span class="w-9 h-9 rounded-xl bg-[#e2136e] text-white font-extrabold text-xs flex items-center justify-center">bK</span>
+                        <span class="text-xs font-bold text-white">bKash</span>
+                    </button>
+                    <button type="button" id="popup-gw-btn-Nagad" onclick="selectPopupGateway('Nagad')" class="p-3 rounded-2xl bg-[#121a30] border border-slate-700 flex flex-col items-center gap-1.5 transition cursor-pointer">
+                        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ed1c24] to-[#f58220] text-white font-extrabold text-xs flex items-center justify-center">Ng</span>
+                        <span class="text-xs font-bold text-slate-200">Nagad</span>
+                    </button>
+                    <button type="button" id="popup-gw-btn-Rocket" onclick="selectPopupGateway('Rocket')" class="p-3 rounded-2xl bg-[#121a30] border border-slate-700 flex flex-col items-center gap-1.5 transition cursor-pointer">
+                        <span class="w-9 h-9 rounded-xl bg-[#8a2be2] text-white font-extrabold text-xs flex items-center justify-center">Rk</span>
+                        <span class="text-xs font-bold text-slate-200">Rocket</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="rounded-2xl bg-[#0e162b] border border-slate-700/80 px-4 py-3 flex items-center justify-between gap-2">
+                <div>
+                    <div id="popup-selected-gw-label" class="text-[11px] text-slate-400 font-bold">সিলেক্টেড নম্বর (bKash)</div>
+                    <div id="popup-selected-gw-number" class="font-mono font-extrabold text-lg text-white mt-0.5">01324214887</div>
+                </div>
+                <button type="button" onclick="copyPopupGatewayNumber()" class="px-3.5 py-2 rounded-xl bg-[#1b2746] hover:bg-[#24345d] border border-slate-600 text-xs font-bold text-white flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-regular fa-copy"></i><span>কপি</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="popup-open-app-btn" onclick="openSelectedPopupGatewayApp()" class="py-3 px-3 rounded-xl bg-gradient-to-r from-[#e2136e] to-[#ff2a85] font-extrabold text-xs text-white flex items-center justify-center gap-1.5 shadow cursor-pointer">
+                    <i class="fa-solid fa-mobile-screen-button"></i><span id="popup-open-app-label">Open bKash</span>
+                </button>
+                <button type="button" id="popup-dial-btn" onclick="dialSelectedPopupGatewayUssd()" class="py-3 px-3 rounded-xl bg-gradient-to-r from-[#059669] to-[#10b981] font-extrabold text-xs text-white flex items-center justify-center gap-1.5 shadow cursor-pointer">
+                    <i class="fa-solid fa-phone"></i><span id="popup-dial-label">ডায়াল *247#</span>
+                </button>
+            </div>
+
+            <button type="button" onclick="goToTrxIdFormFromPopup()" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#2563eb] via-[#06b6d4] to-[#00e5ff] text-space-950 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-lg cursor-pointer">
+                <span>TrxID ফর্মে যান</span><i class="fa-solid fa-arrow-down"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL 1: Profile, Photo & Document Upload -->
+    <div id="profile-edit-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="glass-card max-w-md w-full rounded-2xl p-5 border-cyber-cyan/40 space-y-4 text-xs my-auto">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                <h3 class="font-extrabold text-sm text-white">প্রোফাইল তথ্য, ফটো ও ডকুমেন্ট আপডেট</h3>
+                <button type="button" onclick="closeProfileEditModal()" class="text-slate-400 hover:text-white text-lg cursor-pointer">&times;</button>
+            </div>
+            <form onsubmit="saveCustomerProfile(event)" class="space-y-3">
+                <div class="flex items-center gap-3 p-2.5 rounded-xl bg-space-950 border border-slate-800">
+                    <img id="edit-prof-photo-preview" src="" alt="Preview" class="hidden w-14 h-14 rounded-full object-cover border border-cyan-400">
+                    <div class="flex-1 space-y-1">
+                        <label class="block text-cyan-200 font-bold">কাস্টমার ফটো আপলোড</label>
+                        <input type="file" id="edit-prof-photo-input" accept="image/*" onchange="handleProfilePhotoSelected(event)" class="w-full text-[11px] text-slate-300">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-slate-300 mb-1">পূর্ণ নাম <span class="text-rose-400">*</span></label>
+                    <input type="text" id="edit-prof-name" required class="w-full px-3 py-2 rounded-xl bg-space-950 border border-slate-700 text-white">
+                </div>
+                <div>
+                    <label class="block text-slate-300 mb-1">মোবাইল নম্বর (WhatsApp / IMO)</label>
+                    <input type="tel" id="edit-prof-phone" placeholder="017XXXXXXXX" class="w-full px-3 py-2 rounded-xl bg-space-950 border border-slate-700 text-white font-mono">
+                </div>
+                <div>
+                    <label class="block text-slate-300 mb-1">Messenger লিংক বা ইউজারনেম (ঐচ্ছিক)</label>
+                    <input type="text" id="edit-prof-messenger" placeholder="m.me/username বা ফেসবুক নাম" class="w-full px-3 py-2 rounded-xl bg-space-950 border border-slate-700 text-white">
+                </div>
+                <div>
+                    <label class="block text-slate-300 mb-1">বাসা / অফিসের ঠিকানা</label>
+                    <input type="text" id="edit-prof-address" placeholder="বাসা নং, রোড, এলাকা..." class="w-full px-3 py-2 rounded-xl bg-space-950 border border-slate-700 text-white">
+                </div>
+                <div>
+                    <label class="block text-slate-300 mb-1">NID / ডকুমেন্ট নম্বর</label>
+                    <input type="text" id="edit-prof-nid" placeholder="NID নম্বর লিখুন" class="w-full px-3 py-2 rounded-xl bg-space-950 border border-slate-700 text-white font-mono">
+                </div>
+                <div>
+                    <label class="block text-slate-300 mb-1">ডকুমেন্ট / NID ছবি আপলোড</label>
+                    <input type="file" id="edit-prof-doc-input" accept="image/*" onchange="handleDocPhotoSelected(event)" class="w-full text-[11px] text-slate-300">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeProfileEditModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold cursor-pointer">বাতিল</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-cyber-glow text-space-950 font-extrabold cursor-pointer">সেভ করুন</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Support Ticket -->
+    <div id="support-ticket-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card max-w-md w-full rounded-2xl p-5 border-amber-400/40 space-y-4 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                <h3 class="font-extrabold text-sm text-white">সাপোর্ট টিকিট / কমপ্লেইন পাঠান</h3>
+                <button type="button" onclick="closeSupportModal()" class="text-slate-400 hover:text-white text-lg cursor-pointer">&times;</button>
+            </div>
+            <form onsubmit="submitSupportTicket(event)" class="space-y-3">
+                <div>
+                    <label class="block text-slate-300 mb-1">সমস্যার ধরন <span class="text-rose-400">*</span></label>
+                    <select id="ticket-category" class="w-full px-3 py-2 rounded-xl bg-space-950 border border-slate-700 text-white">
+                        <option value="No Internet / LOS Red Light">ইন্টারনেট নেই / ONU লাল বাতি (LOS)</option>
+                        <option value="Slow Speed / High Ping">নেট স্লো / গেমিং পিং বেশি</option>
+                        <option value="Billing / Package Issue">বিলিং বা প্যাকেজ সংক্রান্ত</option>
+                        <option value="Router Setup / Password">রাউটার সেটআপ বা পাসওয়ার্ড পরিবর্তন</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-slate-300 mb-1">বিস্তারিত বিবরণ <span class="text-rose-400">*</span></label>
+                    <textarea id="ticket-message" rows="3" required placeholder="আপনার সমস্যাটি সংক্ষেপে লিখুন..." class="w-full px-3 py-2 rounded-xl bg-space-950 border border-slate-700 text-white"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeSupportModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold cursor-pointer">বাতিল</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-amber-400 text-space-950 font-extrabold cursor-pointer">টিকিট পাঠান</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Help Guide -->
+    <div id="help-guide-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card max-w-md w-full rounded-2xl p-5 border-emerald-400/40 space-y-3 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                <h3 class="font-extrabold text-sm text-white">IOT-WIFI কুইক হেল্প গাইড</h3>
+                <button type="button" onclick="closeHelpModal()" class="text-slate-400 hover:text-white text-lg cursor-pointer">&times;</button>
+            </div>
+            <div class="space-y-2.5 text-slate-300">
+                <div class="p-2.5 rounded-xl bg-space-950 border border-slate-800">
+                    <p class="font-extrabold text-cyber-glow">১. রাউটার ও ONU রিস্টার্ট দিন</p>
+                    <p class="text-[11px] mt-0.5">নেট স্লো হলে বা সংযোগ বিচ্ছিন্ন হলে রাউটার ও ONU-এর পাওয়ার ৩০ সেকেন্ড বন্ধ রেখে আবার চালু করুন।</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-space-950 border border-slate-800">
+                    <p class="font-extrabold text-rose-400">২. ONU-তে লাল বাতি (LOS) জ্বললে</p>
+                    <p class="text-[11px] mt-0.5">ফাইবার কেবল লুজ হয়েছে কিনা চেক করুন এবং সাপোর্ট টিকিট বা WhatsApp-এ জানান।</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-space-950 border border-slate-800">
+                    <p class="font-extrabold text-emerald-400">৩. পেমেন্ট ও রিনিউ</p>
+                    <p class="text-[11px] mt-0.5">bKash, Nagad বা Rocket-এ সেন্ড মানি করে TrxID সাবমিট করলে Admin Approve করার পর প্যাকেজ অ্যাক্টিভ হবে।</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeHelpModal()" class="w-full py-2 rounded-xl bg-emerald-500 text-space-950 font-extrabold cursor-pointer">বুঝেছি</button>
+        </div>
+    </div>
+
+    <!-- MODAL 4: Payment Receipt / Invoice -->
+    <div id="invoice-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white text-slate-900 max-w-sm w-full rounded-2xl p-5 shadow-2xl space-y-3 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase text-emerald-700">PAYMENT RECEIPT</span>
+                    <h3 class="font-extrabold text-base text-slate-900">IOT-WIFI Invoice</h3>
+                </div>
+                <button type="button" onclick="closeInvoiceModal()" class="text-slate-400 hover:text-slate-700 text-lg cursor-pointer">&times;</button>
+            </div>
+            <div id="invoice-body" class="space-y-2 text-[11px]"></div>
+            <div id="invoice-screenshot-wrap" class="hidden pt-1">
+                <p class="text-[10px] font-bold text-slate-500 mb-1">সংযুক্ত স্ক্রিনশট:</p>
+                <img id="invoice-screenshot-img" src="" alt="Payment Screenshot" class="w-full max-h-40 object-contain rounded-lg border border-slate-200">
+            </div>
+            <div class="flex gap-2 pt-2 border-t border-slate-200">
+                <button type="button" onclick="window.print()" class="flex-1 py-2 rounded-xl bg-slate-900 text-white font-extrabold cursor-pointer">প্রিন্ট / PDF সেভ</button>
+                <button type="button" onclick="closeInvoiceModal()" class="px-3.5 py-2 rounded-xl bg-slate-200 text-slate-800 font-bold cursor-pointer">বন্ধ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://wa.me/8801577261219" target="_blank" rel="noopener noreferrer" class="fixed bottom-5 right-4 z-40 inline-flex items-center gap-2 px-3.5 py-3 rounded-full brand-whatsapp text-white font-extrabold text-xs shadow-xl">
+        <i class="fa-brands fa-whatsapp text-base"></i>
+        <span class="hidden sm:inline">WhatsApp সাপোর্ট</span>
+    </a>
+
+    <script>
+        const STORAGE_KEY = 'IOT_WIFI_SHARED_LOCAL_DB_V1';
+        const ACTIVE_CUST_KEY = 'IOT_WIFI_ACTIVE_CUSTOMER_ID_V1';
+        const DEVICE_GMAIL_KEY = 'IOT_WIFI_PHONE_GMAILS_V1';
+
+        const DEFAULT_PACKAGES = [
+            { id: 'pkg-5', speed: 5, price: 150, days: 30, desc: 'স্মার্ট ব্রাউজিং ও সোশ্যাল', popular: false },
+            { id: 'pkg-7', speed: 7, price: 200, days: 30, desc: 'স্মুথ HD ভিডিও স্ট্রিমিং', popular: false },
+            { id: 'pkg-10', speed: 10, price: 250, days: 30, desc: 'সেরা সাশ্রয়ী হোম প্ল্যান', popular: true },
+            { id: 'pkg-15', speed: 15, price: 300, days: 30, desc: '4K ও ওয়ার্ক ফ্রম হোম', popular: false },
+            { id: 'pkg-20', speed: 20, price: 350, days: 30, desc: 'আল্ট্রা-লো পিং গেমিং', popular: false }
+        ];
+
+        const DEFAULT_DB = {
+            owner: {
+                panelTitle: 'IOT-WIFI',
+                loginTitle: 'IOT-WIFI লগইন',
+                packagesTitle: 'ইন্টারনেট প্যাকেজসমূহ',
+                paymentTitle: 'পেমেন্ট নম্বর ও অ্যাপ ওপেনার',
+                bkashNum: '01324214887',
+                nagadNum: '01324214887',
+                rocketNum: '01324214887',
+                adminEmail: 'kkb.zakir@gmail.com',
+                googleClientId: '',
+                customerDescTitle: 'VIDEO & DESCRIPTION',
+                globalCustomerDescription: 'স্বাগতম IOT-WIFI-তে! বাম পাশের ভিডিওতে চাপ দিয়ে ফুলস্ক্রিনে গাইডলাইন দেখুন।',
+                globalVideoUrl: '',
+                globalVideoTitle: 'IOT-WIFI কাস্টমার গাইড ভিডিও',
+                appDownloadUrl: '',
+                globalNotice: ''
+            },
+            packages: DEFAULT_PACKAGES,
+            customers: [],
+            payments: [],
+            tickets: [],
+            logs: []
+        };
+
+        function loadDB() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_DB));
+                    return JSON.parse(JSON.stringify(DEFAULT_DB));
+                }
+                const parsed = JSON.parse(raw);
+                return {
+                    owner: { ...DEFAULT_DB.owner, ...(parsed.owner || {}) },
+                    packages: Array.isArray(parsed.packages) && parsed.packages.length ? parsed.packages : DEFAULT_PACKAGES,
+                    customers: Array.isArray(parsed.customers) ? parsed.customers : [],
+                    payments: Array.isArray(parsed.payments) ? parsed.payments : [],
+                    tickets: Array.isArray(parsed.tickets) ? parsed.tickets : [],
+                    logs: Array.isArray(parsed.logs) ? parsed.logs : []
+                };
+            } catch {
+                return JSON.parse(JSON.stringify(DEFAULT_DB));
+            }
+        }
+
+        function saveDB(db) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+        }
+
+        function addCustomerLog(db, customerId, action, detail) {
+            const entry = {
+                id: 'log-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+                customerId: customerId || '',
+                time: new Date().toLocaleString('bn-BD'),
+                action,
+                detail
+            };
+            db.logs.unshift(entry);
+            if (db.logs.length > 200) db.logs = db.logs.slice(0, 200);
+            if (customerId) {
+                const cust = db.customers.find(c => c.id === customerId);
+                if (cust) {
+                    if (!Array.isArray(cust.activityLogs)) cust.activityLogs = [];
+                    cust.activityLogs.unshift(entry);
+                    if (cust.activityLogs.length > 60) cust.activityLogs = cust.activityLogs.slice(0, 60);
+                }
+            }
+        }
+
+        let appState = loadDB();
+        let activeCustomerId = localStorage.getItem(ACTIVE_CUST_KEY) || '';
+        let pendingScreenshot = '';
+        let pendingProfilePhoto = '';
+        let pendingDocPhoto = '';
+        let activePopupPkg = null;
+        let activePopupGateway = 'bKash';
+        let deferredInstallPrompt = null;
+
+        // PWA Manifest & Install Prompt Setup
+        (function setupPWAInstall() {
+            const manifestObj = {
+                name: 'IOT-WIFI Customer App',
+                short_name: 'IOT-WIFI',
+                start_url: window.location.href,
+                display: 'standalone',
+                background_color: '#030712',
+                theme_color: '#00e5ff',
+                icons: [{
+                    src: 'data:image/svg+xml;base64,' + btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#030712"/><circle cx="96" cy="96" r="64" fill="none" stroke="#00e5ff" stroke-width="14"/><circle cx="96" cy="96" r="24" fill="#00e5ff"/></svg>'),
+                    sizes: '192x192',
+                    type: 'image/svg+xml'
+                }]
+            };
+            const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+            const link = document.createElement('link');
+            link.rel = 'manifest';
+            link.href = URL.createObjectURL(blob);
+            document.head.appendChild(link);
+        })();
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+        });
+
+        window.triggerDirectAppInstall = async function () {
+            appState = loadDB();
+            const customApkUrl = (appState.owner.appDownloadUrl || '').trim();
+            if (customApkUrl) {
+                showToast('IOT-WIFI অ্যাপ ডাউনলোড শুরু হচ্ছে...', 'success');
+                window.open(customApkUrl, '_blank');
+                return;
+            }
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                deferredInstallPrompt = null;
+                if (outcome === 'accepted') {
+                    showToast('IOT-WIFI অ্যাপ ইনস্টল শুরু হয়েছে!', 'success');
+                }
+                return;
+            }
+            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'IOT-WIFI-App.html';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            showToast('IOT-WIFI অ্যাপ ফাইল ডাউনলোড হয়েছে!', 'success');
+        };
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === STORAGE_KEY) {
+                appState = loadDB();
+                renderView();
+            }
+        });
+
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return '';
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function showToast(msg, type = 'info') {
+            const box = document.getElementById('toast-container');
+            const div = document.createElement('div');
+            const cls = type === 'success' ? 'bg-emerald-950 border-emerald-400/60 text-emerald-100'
+                : type === 'error' ? 'bg-rose-950 border-rose-400/60 text-rose-100'
+                : 'bg-space-900 border-cyber-cyan/60 text-cyan-100';
+            div.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-semibold ${cls}`;
+            div.textContent = msg;
+            box.appendChild(div);
+            setTimeout(() => { div.style.opacity = '0'; setTimeout(() => div.remove(), 300); }, 3400);
+        }
+
+        // Google Identity Services (Real Device Google Account Chooser when Client ID is configured)
+        function parseJwtPayload(token) {
+            try {
+                const base64Url = token.split('.')[1];
+                const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                const jsonPayload = decodeURIComponent(atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+                return JSON.parse(jsonPayload);
+            } catch { return null; }
+        }
+
+        function initGoogleSignInForCustomer() {
+            const clientId = (appState.owner.googleClientId || '').trim();
+            const container = document.getElementById('google-gis-customer-container');
+            if (!clientId || !window.google?.accounts?.id || !container) return;
+            try {
+                window.google.accounts.id.initialize({
+                    client_id: clientId,
+                    callback: (response) => {
+                        const payload = parseJwtPayload(response.credential);
+                        if (payload && payload.email) {
+                            completeCustomerLoginOrRegister({
+                                email: payload.email,
+                                name: payload.name || payload.email.split('@')[0]
+                            });
+                        }
+                    }
+                });
+                window.google.accounts.id.renderButton(container, {
+                    theme: 'outline',
+                    size: 'large',
+                    width: 320,
+                    text: 'continue_with',
+                    shape: 'pill'
+                });
+            } catch {}
+        }
+        window.addEventListener('load', initGoogleSignInForCustomer);
+
+        function isValidGmailAddress(email) {
+            const clean = String(email || '').trim().toLowerCase();
+            const parts = clean.split('@');
+            if (parts.length !== 2) return false;
+            const [local, domain] = parts;
+            if (domain !== 'gmail.com') return false;
+            if (local.length < 3 || local.length > 35) return false;
+            if (!/^[a-z0-9.]+$/.test(local)) return false;
+            return true;
+        }
+
+        function formatMacFromSeed(seedStr, prefix = '02') {
+            let h1 = 0x811c9dc5;
+            let h2 = 0x01000193;
+            for (let i = 0; i < seedStr.length; i++) {
+                const c = seedStr.charCodeAt(i);
+                h1 ^= c;
+                h1 = Math.imul(h1, 0x01000193);
+                h2 ^= (c + i * 17);
+                h2 = Math.imul(h2, 0x85ebca6b);
+            }
+            const bytes = [
+                prefix,
+                ((h1 >>> 0) & 0xff).toString(16).padStart(2, '0').toUpperCase(),
+                ((h1 >>> 8) & 0xff).toString(16).padStart(2, '0').toUpperCase(),
+                ((h1 >>> 16) & 0xff).toString(16).padStart(2, '0').toUpperCase(),
+                ((h2 >>> 0) & 0xff).toString(16).padStart(2, '0').toUpperCase(),
+                ((h2 >>> 8) & 0xff).toString(16).padStart(2, '0').toUpperCase()
+            ];
+            return bytes.join(':');
+        }
+
+        function normalizeMacFormat(raw) {
+            if (!raw) return '';
+            const clean = String(raw).trim().replace(/[^0-9a-fA-F]/g, '').toUpperCase();
+            if (clean.length === 12) {
+                return clean.match(/.{1,2}/g).join(':');
+            }
+            return String(raw).trim().toUpperCase();
+        }
+
+        function getRouterPortalParams() {
+            try {
+                const p = new URLSearchParams(window.location.search);
+                const ssid = p.get('ssid') || p.get('wifi') || p.get('wifi_name') || p.get('ap_name') || '';
+                const wifiMac = normalizeMacFormat(p.get('wifimac') || p.get('wifi_mac') || p.get('bssid') || p.get('ap_mac') || p.get('mac') || '');
+                const deviceMac = normalizeMacFormat(p.get('devicemac') || p.get('device_mac') || p.get('client_mac') || p.get('sta_mac') || '');
+                return { ssid: ssid.trim(), wifiMac, deviceMac };
+            } catch {
+                return { ssid: '', wifiMac: '', deviceMac: '' };
+            }
+        }
+
+        async function detectPublicNetworkSignature() {
+            try {
+                const ctrl = new AbortController();
+                const timer = setTimeout(() => ctrl.abort(), 2200);
+                const res = await fetch('https://api.ipify.org?format=json', { signal: ctrl.signal });
+                clearTimeout(timer);
+                if (res.ok) {
+                    const data = await res.json();
+                    return data.ip || '';
+                }
+            } catch {}
+            return '';
+        }
+
+        async function collectDeviceNetworkAndLocationTelemetry(existingCust = null, isReconnectEvent = false) {
+            const portalParams = getRouterPortalParams();
+
+            // 1. Detect Customer Device Model
+            let modelName = existingCust?.deviceModel || '';
+            try {
+                if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+                    const hints = await navigator.userAgentData.getHighEntropyValues(['model', 'platform', 'platformVersion']);
+                    if (hints.model) modelName = hints.model.trim();
+                }
+            } catch {}
+            if (!modelName) {
+                const ua = navigator.userAgent || '';
+                const androidMatch = ua.match(/Android[^;)]*;\s*([^;)]+?)\s*(?:Build\/|\))/i);
+                if (androidMatch && androidMatch[1] && androidMatch[1].trim() !== 'K') {
+                    modelName = androidMatch[1].trim();
+                } else if (/iPhone/i.test(ua)) {
+                    modelName = 'Apple iPhone (iOS)';
+                } else if (/Android/i.test(ua)) {
+                    modelName = 'Android Smartphone';
+                } else if (/Windows/i.test(ua)) {
+                    modelName = 'Windows PC';
+                } else {
+                    modelName = 'Mobile / Web Device';
+                }
+            }
+
+            // 2. Detect Hardware Device MAC (Persistent per physical device unless router passes exact client_mac)
+            let deviceMac = portalParams.deviceMac || existingCust?.deviceMac || localStorage.getItem('IOT_WIFI_HARDWARE_DEVICE_MAC') || '';
+            if (!deviceMac) {
+                const hwSeed = [
+                    navigator.userAgent || '',
+                    navigator.platform || '',
+                    screen.width + 'x' + screen.height,
+                    navigator.hardwareConcurrency || 4,
+                    Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Dhaka',
+                    Math.random().toString(36).slice(2, 8)
+                ].join('|');
+                deviceMac = formatMacFromSeed(hwSeed, 'D8');
+            }
+            localStorage.setItem('IOT_WIFI_HARDWARE_DEVICE_MAC', deviceMac);
+
+            // 3. Detect WiFi Name & WiFi MAC (Updates dynamically whenever phone reconnects or changes WiFi MAC)
+            const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+            const netType = (conn?.type || 'wifi').toUpperCase();
+            const effType = (conn?.effectiveType || '4g').toUpperCase();
+            const rtt = Number(conn?.rtt || 35);
+            const dl = Number(conn?.downlink || 10);
+
+            let signalPercent = existingCust?.wifiSignalPercent || 88;
+            if (conn) {
+                let calcSig = Math.min(100, Math.max(25, Math.round((dl * 8) + (100 - Math.min(80, rtt / 2)))));
+                if (!navigator.onLine) calcSig = 0;
+                signalPercent = calcSig;
+            }
+
+            const publicIp = await detectPublicNetworkSignature();
+            const netFingerprint = `${netType}|${effType}|${dl}|${publicIp}`;
+            const prevNetFingerprint = localStorage.getItem('IOT_WIFI_LAST_NET_FP') || '';
+
+            let wifiName = portalParams.ssid || existingCust?.wifiName || existingCust?.connectedWifi || '';
+            if (!wifiName || isReconnectEvent || (prevNetFingerprint && prevNetFingerprint !== netFingerprint)) {
+                if (portalParams.ssid) {
+                    wifiName = portalParams.ssid;
+                } else if (conn && conn.type === 'cellular') {
+                    wifiName = `Mobile Data (${effType})`;
+                } else {
+                    const baseSsid = (appState?.owner?.panelTitle || 'IOT-WIFI').trim();
+                    wifiName = publicIp ? `${baseSsid} (${effType} • ${publicIp.split('.').slice(-2).join('.')})` : `${baseSsid} (${effType})`;
+                }
+            }
+
+            // WiFi MAC (BSSID / Randomized WiFi Interface MAC)
+            let wifiMac = portalParams.wifiMac || existingCust?.wifiMac || localStorage.getItem('IOT_WIFI_ACTIVE_WIFI_MAC') || '';
+            if (!wifiMac) {
+                wifiMac = formatMacFromSeed('WIFI|' + deviceMac + '|' + netFingerprint, '4A');
+            } else if (!portalParams.wifiMac && (isReconnectEvent || (prevNetFingerprint && prevNetFingerprint !== netFingerprint))) {
+                // Phone reconnected or network interface changed -> detect/generate new WiFi interface MAC
+                const rotatedSeed = 'WIFI_RECONNECT|' + deviceMac + '|' + netFingerprint + '|' + Math.floor(Date.now() / 10000);
+                wifiMac = formatMacFromSeed(rotatedSeed, '4A');
+            }
+
+            localStorage.setItem('IOT_WIFI_LAST_NET_FP', netFingerprint);
+            localStorage.setItem('IOT_WIFI_ACTIVE_WIFI_MAC', wifiMac);
+
+            let liveLocation = existingCust?.liveLocation || '';
+            let liveCoords = existingCust?.liveCoords || '';
+            try {
+                if (navigator.geolocation) {
+                    const pos = await new Promise((resolve, reject) => {
+                        navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 3000, maximumAge: 60000 });
+                    });
+                    const lat = pos.coords.latitude.toFixed(5);
+                    const lng = pos.coords.longitude.toFixed(5);
+                    liveCoords = `${lat}, ${lng}`;
+                    liveLocation = `GPS: ${lat}, ${lng} (±${Math.round(pos.coords.accuracy || 20)}m)`;
+                }
+            } catch {
+                if (!liveLocation) {
+                    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Dhaka';
+                    liveLocation = `${tz} (Area Network)`;
+                }
+            }
+
+            return {
+                deviceModel: modelName,
+                deviceMac,
+                wifiName,
+                connectedWifi: wifiName,
+                wifiMac,
+                macAddress: wifiMac,
+                wifiSignalPercent: signalPercent,
+                liveLocation,
+                liveCoords
+            };
+        }
+
+        function getDeviceGmailAccounts() {
+            try {
+                const list = JSON.parse(localStorage.getItem(DEVICE_GMAIL_KEY) || '[]');
+                const validSaved = Array.isArray(list) ? list.filter(x => isValidGmailAddress(x.email)) : [];
+                // Also include any previously registered customer Gmail on this device
+                const db = loadDB();
+                const map = new Map();
+                validSaved.forEach(item => map.set(item.email.toLowerCase(), item));
+                db.customers.forEach(c => {
+                    const em = (c.email || '').toLowerCase();
+                    if (isValidGmailAddress(em) && !map.has(em)) {
+                        map.set(em, { email: em, name: c.name || em.split('@')[0] });
+                    }
+                });
+                return Array.from(map.values());
+            } catch { return []; }
+        }
+
+        function saveDeviceGmailAccount(email, name) {
+            const em = String(email || '').trim().toLowerCase();
+            if (!isValidGmailAddress(em)) return;
+            const nm = (name || em.split('@')[0] || 'Google User').trim();
+            let list = getDeviceGmailAccounts();
+            list = [{ email: em, name: nm }, ...list.filter(x => (x.email || '').toLowerCase() !== em)];
+            try { localStorage.setItem(DEVICE_GMAIL_KEY, JSON.stringify(list)); } catch {}
+        }
+
+        function generateUniqueSubscriberId(db) {
+            let id;
+            do {
+                id = String(Math.floor(100000 + Math.random() * 900000));
+            } while (db.customers.some(c => String(c.subscriberId) === id));
+            return id;
+        }
+
+        async function completeCustomerLoginOrRegister({ email, name }) {
+            const cleanEmail = String(email || '').trim().toLowerCase();
+            if (!isValidGmailAddress(cleanEmail)) {
+                showToast('সঠিক @gmail.com অ্যাকাউন্ট নির্বাচন করুন!', 'error');
+                return;
+            }
+
+            const cleanName = (name || cleanEmail.split('@')[0] || 'গ্রাহক').trim();
+            appState = loadDB();
+            let cust = appState.customers.find(c => (c.email || '').toLowerCase() === cleanEmail);
+            const telemetry = await collectDeviceNetworkAndLocationTelemetry(cust);
+
+            const nowStr = new Date().toLocaleString('bn-BD');
+            if (!cust) {
+                cust = {
+                    id: 'cust-' + Date.now(),
+                    subscriberId: generateUniqueSubscriberId(appState),
+                    email: cleanEmail,
+                    name: cleanName,
+                    phone: '—',
+                    messenger: '',
+                    address: '',
+                    nidDoc: '',
+                    deviceModel: telemetry.deviceModel,
+                    deviceMac: telemetry.deviceMac,
+                    wifiName: telemetry.wifiName,
+                    connectedWifi: telemetry.wifiName,
+                    wifiMac: telemetry.wifiMac,
+                    wifiSignalPercent: telemetry.wifiSignalPercent,
+                    macAddress: telemetry.wifiMac,
+                    ipMac: telemetry.wifiMac,
+                    macChangeAlert: null,
+                    macHistory: [{
+                        time: nowStr,
+                        event: 'প্রথম লগইন ও ডিভাইস শনাক্ত',
+                        deviceMac: telemetry.deviceMac,
+                        wifiName: telemetry.wifiName,
+                        wifiMac: telemetry.wifiMac
+                    }],
+                    liveLocation: telemetry.liveLocation,
+                    liveCoords: telemetry.liveCoords,
+                    balance: 0,
+                    pkgSpeed: 0,
+                    monthlyFee: 0,
+                    status: 'Inactive',
+                    onuStatus: 'Ready',
+                    expiryTimestamp: 0,
+                    expiry: '',
+                    pppoeUser: '',
+                    adminNote: '',
+                    videoUrl: '',
+                    videoTitle: '',
+                    photoData: '',
+                    docPhotoData: '',
+                    activityLogs: [],
+                    lastLoginAt: Date.now()
+                };
+                appState.customers.unshift(cust);
+                addCustomerLog(appState, cust.id, 'IOT-WIFI নতুন লগইন', `${cust.name} (#${cust.subscriberId}) • Device MAC: ${telemetry.deviceMac} • WiFi: ${telemetry.wifiName} (${telemetry.wifiMac})`);
+            } else {
+                const prevWifiMac = cust.wifiMac || cust.macAddress || '';
+                const prevDeviceMac = cust.deviceMac || '';
+                const macChanged = (prevWifiMac && prevWifiMac !== telemetry.wifiMac) || (prevDeviceMac && prevDeviceMac !== telemetry.deviceMac);
+
+                cust.deviceModel = telemetry.deviceModel;
+                cust.deviceMac = telemetry.deviceMac;
+                cust.wifiName = telemetry.wifiName;
+                cust.connectedWifi = telemetry.wifiName;
+                cust.wifiMac = telemetry.wifiMac;
+                cust.macAddress = telemetry.wifiMac;
+                cust.ipMac = telemetry.wifiMac;
+                cust.wifiSignalPercent = telemetry.wifiSignalPercent;
+                cust.liveLocation = telemetry.liveLocation;
+                if (telemetry.liveCoords) cust.liveCoords = telemetry.liveCoords;
+                if (cleanName && (!cust.name || cust.name === 'গ্রাহক')) cust.name = cleanName;
+                cust.lastLoginAt = Date.now();
+
+                if (!Array.isArray(cust.macHistory)) cust.macHistory = [];
+                if (macChanged) {
+                    cust.macChangeAlert = {
+                        changed: true,
+                        oldWifiMac: prevWifiMac,
+                        newWifiMac: telemetry.wifiMac,
+                        oldDeviceMac: prevDeviceMac,
+                        newDeviceMac: telemetry.deviceMac,
+                        wifiName: telemetry.wifiName,
+                        time: nowStr
+                    };
+                    cust.macHistory.unshift({
+                        time: nowStr,
+                        event: 'WiFi ডিফল্ট MAC পরিবর্তিত হয়ে নতুন নেটওয়ার্কে কানেক্ট হয়েছে',
+                        oldWifiMac: prevWifiMac,
+                        wifiMac: telemetry.wifiMac,
+                        deviceMac: telemetry.deviceMac,
+                        wifiName: telemetry.wifiName
+                    });
+                    if (cust.macHistory.length > 40) cust.macHistory = cust.macHistory.slice(0, 40);
+                    addCustomerLog(appState, cust.id, 'MAC পরিবর্তন ও WiFi কানেক্ট', `আগের WiFi MAC: ${prevWifiMac} → নতুন WiFi MAC: ${telemetry.wifiMac} • WiFi: ${telemetry.wifiName}`);
+                } else {
+                    cust.macHistory.unshift({
+                        time: nowStr,
+                        event: 'WiFi পুনরায় কানেক্ট / লগইন',
+                        deviceMac: telemetry.deviceMac,
+                        wifiName: telemetry.wifiName,
+                        wifiMac: telemetry.wifiMac
+                    });
+                    if (cust.macHistory.length > 40) cust.macHistory = cust.macHistory.slice(0, 40);
+                    addCustomerLog(appState, cust.id, 'IOT-WIFI লগইন', `Device MAC: ${telemetry.deviceMac} • WiFi: ${telemetry.wifiName} • WiFi MAC: ${telemetry.wifiMac}`);
+                }
+            }
+
+            saveDB(appState);
+            saveDeviceGmailAccount(cleanEmail, cust.name);
+            activeCustomerId = cust.id;
+            localStorage.setItem(ACTIVE_CUST_KEY, activeCustomerId);
+
+            closePhoneGmailSelector();
+            renderView();
+            showToast(`${cust.name} — IOT-WIFI লগইন সফল হয়েছে!`, 'success');
+        }
+
+        async function syncCustomerWifiAndMacSilently(isReconnect = false) {
+            const sub = getActiveCustomer();
+            if (!sub || !navigator.onLine) return;
+            const telemetry = await collectDeviceNetworkAndLocationTelemetry(sub, isReconnect);
+            appState = loadDB();
+            const cust = appState.customers.find(c => c.id === sub.id);
+            if (!cust) return;
+
+            const prevWifiMac = cust.wifiMac || cust.macAddress || '';
+            const prevDeviceMac = cust.deviceMac || '';
+            const prevWifiName = cust.wifiName || cust.connectedWifi || '';
+            const nowStr = new Date().toLocaleString('bn-BD');
+            const macChanged = (prevWifiMac && prevWifiMac !== telemetry.wifiMac) || (prevDeviceMac && prevDeviceMac !== telemetry.deviceMac);
+            const wifiChanged = prevWifiName !== telemetry.wifiName;
+
+            cust.deviceModel = telemetry.deviceModel;
+            cust.deviceMac = telemetry.deviceMac;
+            cust.wifiName = telemetry.wifiName;
+            cust.connectedWifi = telemetry.wifiName;
+            cust.wifiMac = telemetry.wifiMac;
+            cust.macAddress = telemetry.wifiMac;
+            cust.ipMac = telemetry.wifiMac;
+            cust.wifiSignalPercent = telemetry.wifiSignalPercent;
+            cust.liveLocation = telemetry.liveLocation;
+            if (telemetry.liveCoords) cust.liveCoords = telemetry.liveCoords;
+            cust.lastLoginAt = Date.now();
+
+            if (macChanged || isReconnect || wifiChanged) {
+                if (!Array.isArray(cust.macHistory)) cust.macHistory = [];
+                if (macChanged) {
+                    cust.macChangeAlert = {
+                        changed: true,
+                        oldWifiMac: prevWifiMac,
+                        newWifiMac: telemetry.wifiMac,
+                        oldDeviceMac: prevDeviceMac,
+                        newDeviceMac: telemetry.deviceMac,
+                        wifiName: telemetry.wifiName,
+                        time: nowStr
+                    };
+                    cust.macHistory.unshift({
+                        time: nowStr,
+                        event: 'WiFi ডিফল্ট MAC পরিবর্তিত হয়ে নতুন নেটওয়ার্কে কানেক্ট হয়েছে',
+                        oldWifiMac: prevWifiMac,
+                        wifiMac: telemetry.wifiMac,
+                        deviceMac: telemetry.deviceMac,
+                        wifiName: telemetry.wifiName
+                    });
+                    addCustomerLog(appState, cust.id, 'MAC পরিবর্তন ও WiFi কানেক্ট', `আগের WiFi MAC: ${prevWifiMac} → নতুন WiFi MAC: ${telemetry.wifiMac} • WiFi: ${telemetry.wifiName}`);
+                } else if (isReconnect) {
+                    cust.macHistory.unshift({
+                        time: nowStr,
+                        event: 'ফোন পুনরায় WiFi নেটওয়ার্কে কানেক্ট হয়েছে',
+                        deviceMac: telemetry.deviceMac,
+                        wifiName: telemetry.wifiName,
+                        wifiMac: telemetry.wifiMac
+                    });
+                    addCustomerLog(appState, cust.id, 'WiFi রি-কানেক্ট', `WiFi: ${telemetry.wifiName} • WiFi MAC: ${telemetry.wifiMac}`);
+                }
+                if (cust.macHistory.length > 40) cust.macHistory = cust.macHistory.slice(0, 40);
+            }
+
+            saveDB(appState);
+        }
+
+        // Trigger immediately when customer phone connects/reconnects to WiFi or switches network
+        window.addEventListener('online', () => {
+            setTimeout(() => syncCustomerWifiAndMacSilently(true), 600);
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                syncCustomerWifiAndMacSilently(true);
+            }
+        });
+        try {
+            const netConn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+            if (netConn && typeof netConn.addEventListener === 'function') {
+                netConn.addEventListener('change', () => {
+                    setTimeout(() => syncCustomerWifiAndMacSilently(true), 600);
+                });
+            }
+        } catch {}
+
+        setInterval(() => syncCustomerWifiAndMacSilently(false), 15000);
+
+        window.openPhoneGmailSelector = function () {
+            appState = loadDB();
+            const clientId = (appState.owner.googleClientId || '').trim();
+            if (clientId && window.google?.accounts?.id) {
+                window.google.accounts.id.prompt();
+            }
+
+            const listEl = document.getElementById('phone-gmail-picker-list');
+            const accounts = getDeviceGmailAccounts();
+            listEl.innerHTML = accounts.length
+                ? accounts.map(acc => `
+                    <button type="button" onclick="selectExistingPhoneGmail('${escapeHTML(acc.email)}', '${escapeHTML(acc.name)}')" class="w-full p-2.5 rounded-2xl bg-slate-50 hover:bg-blue-50 border border-slate-200 flex items-center gap-3 text-left transition cursor-pointer">
+                        <div class="w-9 h-9 rounded-full bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center uppercase shrink-0">
+                            ${escapeHTML((acc.name || acc.email || 'G')[0])}
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <p class="font-extrabold text-xs text-slate-900 truncate">${escapeHTML(acc.name)}</p>
+                            <p class="font-mono text-[11px] text-slate-600 truncate">${escapeHTML(acc.email)}</p>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-blue-600">লগইন →</span>
+                    </button>`).join('')
+                : `<p class="text-xs text-slate-500 text-center py-2">নিচে আপনার ফোনের Gmail অ্যাকাউন্টটি দিয়ে লগইন করুন।</p>`;
+
+            document.getElementById('phone-gmail-picker-modal').classList.remove('hidden');
+        };
+
+        window.closePhoneGmailSelector = function () {
+            document.getElementById('phone-gmail-picker-modal').classList.add('hidden');
+        };
+
+        window.selectExistingPhoneGmail = function (email, name) {
+            completeCustomerLoginOrRegister({ email, name });
+        };
+
+        window.loginWithNewPhoneGmail = function (e) {
+            e.preventDefault();
+            const name = document.getElementById('quick-gmail-name').value.trim();
+            const email = document.getElementById('quick-gmail-email').value.trim();
+            completeCustomerLoginOrRegister({ email, name });
+        };
+
+        window.logoutCustomer = function () {
+            const sub = getActiveCustomer();
+            if (sub) {
+                appState = loadDB();
+                addCustomerLog(appState, sub.id, 'IOT-WIFI লগআউট', `${sub.name} (#${sub.subscriberId})`);
+                saveDB(appState);
+            }
+            activeCustomerId = '';
+            localStorage.removeItem(ACTIVE_CUST_KEY);
+            renderView();
+            showToast('লগআউট সম্পন্ন হয়েছে।', 'info');
+        };
+
+        function getActiveCustomer() {
+            if (!activeCustomerId) return null;
+            appState = loadDB();
+            return appState.customers.find(c => c.id === activeCustomerId) || null;
+        }
+
+        function applyAdminBrandTexts() {
+            const title = appState.owner.panelTitle || 'IOT-WIFI';
+            document.title = title;
+            document.getElementById('hdr-brand-text').innerHTML = `<span>${escapeHTML(title)}</span>`;
+            document.getElementById('login-heading-text').textContent = appState.owner.loginTitle || 'IOT-WIFI লগইন';
+            document.getElementById('packages-heading-text').textContent = appState.owner.packagesTitle || 'ইন্টারনেট প্যাকেজসমূহ';
+            document.getElementById('payment-section-heading').textContent = appState.owner.paymentTitle || 'পেমেন্ট নম্বর ও অ্যাপ ওপেনার';
+        }
+
+        function renderView() {
+            applyAdminBrandTexts();
+            const cust = getActiveCustomer();
+            const loginEl = document.getElementById('view-login');
+            const panelEl = document.getElementById('view-main-panel');
+            const hdrCtrls = document.getElementById('header-user-controls');
+
+            if (cust) {
+                loginEl.classList.add('hidden');
+                panelEl.classList.remove('hidden');
+                hdrCtrls.classList.remove('hidden');
+                hdrCtrls.classList.add('flex');
+                document.getElementById('header-user-email').textContent = cust.email || '';
+                renderMainPanel();
+            } else {
+                panelEl.classList.add('hidden');
+                hdrCtrls.classList.add('hidden');
+                loginEl.classList.remove('hidden');
+            }
+        }
+
+        function formatCountdown(remMs) {
+            if (remMs <= 0) return '0 দিন 00 ঘণ্টা 00 মিনিট 00 সেকেন্ড';
+            const sec = Math.floor(remMs / 1000);
+            const d = Math.floor(sec / 86400);
+            const h = Math.floor((sec % 86400) / 3600);
+            const m = Math.floor((sec % 3600) / 60);
+            const s = sec % 60;
+            const pad = n => String(n).padStart(2, '0');
+            return `${d} দিন ${pad(h)} ঘণ্টা ${pad(m)} মিনিট ${pad(s)} সেকেন্ড`;
+        }
+
+        setInterval(() => {
+            const sub = getActiveCustomer();
+            if (!sub) return;
+            const el = document.getElementById('panel-live-countdown');
+            if (sub.status === 'Active' && sub.expiryTimestamp > 0) {
+                el.textContent = formatCountdown(Math.max(0, sub.expiryTimestamp - Date.now()));
+            } else {
+                el.textContent = 'No Active Plan';
+            }
+        }, 1000);
+
+        function buildVideoEmbedHtml(rawUrl, autoplay = true) {
+            const url = (rawUrl || '').trim();
+            if (!url) return '';
+            const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+            if (ytMatch) {
+                const vidId = ytMatch[1];
+                return `<iframe class="w-full h-full rounded-xl" src="https://www.youtube.com/embed/${vidId}?autoplay=${autoplay ? 1 : 0}&rel=0" frameborder="0" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
+            }
+            const driveMatch = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+            if (driveMatch) {
+                return `<iframe class="w-full h-full rounded-xl" src="https://drive.google.com/file/d/${driveMatch[1]}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+            }
+            return `<video class="w-full h-full max-h-[85vh] rounded-xl bg-black" src="${escapeHTML(url)}" controls ${autoplay ? 'autoplay' : ''} playsinline></video>`;
+        }
+
+        function getActiveCustomerVideo(sub) {
+            const custUrl = (sub?.videoUrl || '').trim();
+            const globalUrl = (appState.owner.globalVideoUrl || '').trim();
+            const url = custUrl || globalUrl;
+            const title = (sub?.videoTitle || '').trim() || (appState.owner.globalVideoTitle || 'IOT-WIFI গাইড ভিডিও');
+            return { url, title };
+        }
+
+        window.openFullscreenVideoModal = function () {
+            const sub = getActiveCustomer();
+            const { url, title } = getActiveCustomerVideo(sub);
+            if (!url) {
+                showToast('Admin প্যানেল থেকে এখনো কোনো ভিডিও যুক্ত করা হয়নি।', 'info');
+                return;
+            }
+            document.getElementById('fs-video-title').textContent = title;
+            const container = document.getElementById('fs-video-container');
+            container.innerHTML = buildVideoEmbedHtml(url, true);
+            const modal = document.getElementById('fullscreen-video-modal');
+            modal.classList.remove('hidden');
+            if (modal.requestFullscreen) {
+                modal.requestFullscreen().catch(() => {});
+            }
+        };
+
+        window.closeFullscreenVideoModal = function () {
+            if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+            }
+            document.getElementById('fs-video-container').innerHTML = '';
+            document.getElementById('fullscreen-video-modal').classList.add('hidden');
+        };
+
+        function renderMainPanel() {
+            const sub = getActiveCustomer();
+            if (!sub) return;
+            applyAdminBrandTexts();
+
+            const noticeBanner = document.getElementById('global-notice-banner');
+            const noticeText = (appState.owner.globalNotice || '').trim();
+            if (noticeText) {
+                document.getElementById('global-notice-text').textContent = noticeText;
+                noticeBanner.classList.remove('hidden');
+            } else {
+                noticeBanner.classList.add('hidden');
+            }
+
+            const expBanner = document.getElementById('expiry-reminder-banner');
+            if (sub.status === 'Active' && sub.expiryTimestamp > 0) {
+                const remDays = (sub.expiryTimestamp - Date.now()) / (1000 * 60 * 60 * 24);
+                if (remDays <= 3) {
+                    document.getElementById('expiry-reminder-text').textContent = remDays <= 0
+                        ? 'আপনার প্যাকেজের মেয়াদ শেষ হয়ে গেছে! সংযোগ চালু রাখতে রিনিউ করুন।'
+                        : `সতর্কতা: আপনার প্যাকেজের মেয়াদ আর মাত্র ${Math.ceil(remDays)} দিন বাকি আছে!`;
+                    expBanner.classList.remove('hidden');
+                } else {
+                    expBanner.classList.add('hidden');
+                }
+            } else {
+                expBanner.classList.add('hidden');
+            }
+
+            document.getElementById('panel-user-name').textContent = sub.name || 'গ্রাহক';
+            document.getElementById('panel-user-email').textContent = sub.email || '';
+            document.getElementById('panel-subscriber-id').textContent = sub.subscriberId || '100001';
+            document.getElementById('panel-balance').textContent = `${Number(sub.balance || 0)} Taka`;
+
+            const avatarImg = document.getElementById('panel-user-avatar');
+            const avatarFallback = document.getElementById('panel-user-avatar-fallback');
+            if (sub.photoData) {
+                avatarImg.src = sub.photoData;
+                avatarImg.classList.remove('hidden');
+                avatarFallback.classList.add('hidden');
+            } else {
+                avatarImg.classList.add('hidden');
+                avatarFallback.classList.remove('hidden');
+            }
+
+            const speed = Number(sub.pkgSpeed || 0);
+            const pkg = speed ? appState.packages.find(p => Number(p.speed) === speed) : null;
+            const monthlyFee = Number(sub.monthlyFee || (pkg ? pkg.price : 0));
+            document.getElementById('panel-package-name').textContent = speed ? `${speed} Mbps Fiber` : 'Default service';
+            document.getElementById('panel-monthly-fee').textContent = `${monthlyFee}Taka`;
+
+            const isActive = sub.status === 'Active';
+            const pill = document.getElementById('panel-status-pill');
+            pill.textContent = sub.status || 'Inactive';
+            pill.className = isActive
+                ? 'mr-auto px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white shadow'
+                : 'mr-auto px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-black/50 text-slate-200';
+            document.getElementById('panel-valid-till').textContent = (isActive && sub.expiry) ? sub.expiry : 'No Active Plan';
+            document.getElementById('panel-live-countdown').textContent = (isActive && sub.expiryTimestamp) ? formatCountdown(Math.max(0, sub.expiryTimestamp - Date.now())) : 'No Active Plan';
+
+            const desc = (sub.adminNote || '').trim() || (appState.owner.globalCustomerDescription || '').trim();
+            document.getElementById('customer-desc-title').innerHTML = `<i class="fa-solid fa-circle-play text-rose-600"></i> ${escapeHTML(appState.owner.customerDescTitle || 'VIDEO & DESCRIPTION')}`;
+            document.getElementById('customer-desc-body').textContent = desc || 'কোনো ডিসক্রিপশন নেই';
+
+            const vidInfo = getActiveCustomerVideo(sub);
+            const leftVidBox = document.getElementById('desc-left-video-preview');
+            const hdrVidBtn = document.getElementById('btn-expand-video-hdr');
+            if (vidInfo.url) {
+                hdrVidBtn.classList.remove('hidden');
+                const ytMatch = vidInfo.url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+                const thumbHtml = ytMatch
+                    ? `<img src="https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg" alt="Video" class="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:scale-105 transition">`
+                    : '';
+                leftVidBox.innerHTML = `
+                    ${thumbHtml}
+                    <div class="relative z-10 flex flex-col items-center justify-center p-2">
+                        <div class="w-11 h-11 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition">
+                            <i class="fa-solid fa-play text-sm ml-0.5"></i>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-white mt-1.5 drop-shadow line-clamp-1">${escapeHTML(vidInfo.title)}</span>
+                        <span class="text-[9px] text-cyber-glow font-bold">ট্যাপ করলে ফুলস্ক্রিন প্লে হবে</span>
+                    </div>`;
+            } else {
+                hdrVidBtn.classList.add('hidden');
+                leftVidBox.innerHTML = `
+                    <div class="flex flex-col items-center justify-center p-2 text-slate-400">
+                        <i class="fa-solid fa-film text-2xl mb-1 text-slate-600"></i>
+                        <span class="text-[10px] font-bold">ভিডিও স্পেস</span>
+                        <span class="text-[9px] text-slate-500">Admin ভিডিও দিলে এখানে দেখাবে</span>
+                    </div>`;
+            }
+
+            document.getElementById('display-bkash-num').textContent = appState.owner.bkashNum || '01324214887';
+            document.getElementById('display-nagad-num').textContent = appState.owner.nagadNum || '01324214887';
+            document.getElementById('display-rocket-num').textContent = appState.owner.rocketNum || '01324214887';
+
+            document.getElementById('order-gateway-select').innerHTML = `
+                <option value="bKash">bKash (${escapeHTML(appState.owner.bkashNum)})</option>
+                <option value="Nagad">Nagad (${escapeHTML(appState.owner.nagadNum)})</option>
+                <option value="Rocket">Rocket (${escapeHTML(appState.owner.rocketNum)})</option>
+            `;
+
+            if (!document.getElementById('order-customer-name').value) document.getElementById('order-customer-name').value = sub.name || '';
+            if (!document.getElementById('order-contact-phone').value && (sub.phone && sub.phone !== '—')) document.getElementById('order-contact-phone').value = sub.phone;
+
+            const mine = appState.payments.filter(p => p.customerId === sub.id || p.email === sub.email);
+            document.getElementById('home-payment-history-body').innerHTML = mine.length
+                ? mine.map(p => `
+                    <tr>
+                        <td class="py-2 px-3">
+                            <div class="font-mono font-extrabold text-slate-900">${escapeHTML(p.trxid)}</div>
+                            <div class="text-[10px] text-slate-500">${escapeHTML(p.gateway)} • ${escapeHTML(p.date)}</div>
+                        </td>
+                        <td class="py-2 px-1">
+                            <div class="font-extrabold text-slate-800">${p.speed ? escapeHTML(p.speed) + 'M' : 'Custom'}</div>
+                            <div class="text-[10px] text-slate-600">৳${escapeHTML(p.amount)}</div>
+                        </td>
+                        <td class="py-2 px-3 text-right whitespace-nowrap">
+                            <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold ${p.status === 'Approved' ? 'bg-emerald-100 text-emerald-700' : p.status === 'Rejected' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-700'}">${escapeHTML(p.status)}</span>
+                            <button type="button" onclick="openInvoiceModal('${escapeHTML(p.id)}')" class="ml-1 px-1.5 py-0.5 rounded bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-[9px] cursor-pointer">রিসিট</button>
+                        </td>
+                    </tr>`).join('')
+                : `<tr><td colspan="3" class="py-4 px-3 text-slate-500">কোনো পেমেন্ট নেই</td></tr>`;
+
+            const sorted = [...appState.packages].sort((a, b) => Number(a.speed) - Number(b.speed));
+            document.getElementById('packages-count-pill').textContent = `${sorted.length} Plans`;
+            document.getElementById('packages-grid').innerHTML = sorted.map(pkg => `
+                <div class="pkg-card-exact ${pkg.popular ? 'popular' : ''}">
+                    <div>
+                        <div class="flex items-center justify-between gap-1.5">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-6 h-6 rounded-full bg-cyan-500/15 text-cyber-glow flex items-center justify-center text-[11px]"><i class="fa-solid fa-wifi"></i></span>
+                                <span class="font-display font-extrabold text-sm sm:text-base text-white">${escapeHTML(pkg.speed)} <span class="text-cyan-300 text-xs sm:text-sm">Mbps</span></span>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${pkg.popular ? 'bg-cyber-glow text-space-950' : 'bg-slate-800 text-slate-300 border border-slate-700'}">
+                                ${pkg.popular ? 'Popular' : escapeHTML(pkg.days || 30) + ' Days'}
+                            </span>
+                        </div>
+
+                        <div class="mt-3.5 flex items-baseline justify-between gap-1">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">MONTHLY FEE</span>
+                            <div class="text-right">
+                                <span class="font-display font-extrabold text-lg sm:text-xl text-white">৳${escapeHTML(pkg.price)}</span>
+                                <span class="text-[11px] text-slate-400"> Taka</span>
+                            </div>
+                        </div>
+
+                        <p class="text-[11px] text-slate-300 mt-1.5">${escapeHTML(pkg.desc || '')}</p>
+
+                        <div class="mt-3 pt-2.5 border-t border-slate-800/90 space-y-1.5 text-[11px]">
+                            <div class="flex justify-between"><span class="text-slate-400">Speed</span><strong class="text-white">${escapeHTML(pkg.speed)} Mbps Unlimited</strong></div>
+                            <div class="flex justify-between"><span class="text-slate-400">Validity</span><strong class="text-cyan-300">${escapeHTML(pkg.days || 30)} Days</strong></div>
+                            <div class="flex justify-between"><span class="text-slate-400">Support</span><strong class="text-white">24/7 Active</strong></div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="openPackagePaymentPopup('${escapeHTML(pkg.id)}')" class="mt-4 w-full py-2.5 rounded-xl bg-[#0e172c] hover:bg-[#162445] border border-slate-700/90 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+                        <span>প্যাকেজটি নিন</span>
+                        <span>→</span>
+                    </button>
+                </div>
+            `).join('');
+
+            document.getElementById('order-package-select').innerHTML =
+                sorted.map(p => `<option value="${escapeHTML(p.id)}" data-price="${escapeHTML(p.price)}" data-speed="${escapeHTML(p.speed)}">${escapeHTML(p.speed)} Mbps — ৳${escapeHTML(p.price)} (${escapeHTML(p.days || 30)} দিন)</option>`).join('') +
+                `<option value="CUSTOM" data-price="" data-speed="0">কাস্টম / অগ্রিম / বকেয়া বিল (নিজে টাকা লিখুন)</option>`;
+            syncOrderAmount();
+
+            const myTickets = appState.tickets.filter(t => t.customerId === sub.id || t.email === sub.email);
+            const ticketsCard = document.getElementById('customer-tickets-card');
+            if (myTickets.length) {
+                ticketsCard.classList.remove('hidden');
+                document.getElementById('customer-tickets-list').innerHTML = myTickets.map(t => `
+                    <div class="p-3 rounded-xl bg-space-950 border border-slate-800 flex items-start justify-between gap-2">
+                        <div>
+                            <p class="font-extrabold text-amber-300">${escapeHTML(t.category)} <span class="text-[10px] text-slate-400 font-normal">• ${escapeHTML(t.time)}</span></p>
+                            <p class="text-slate-300 mt-0.5">${escapeHTML(t.message)}</p>
+                            ${t.adminReply ? `<p class="mt-1 text-emerald-300 font-bold">Admin উত্তর: ${escapeHTML(t.adminReply)}</p>` : ''}
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${t.status === 'Resolved' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${escapeHTML(t.status)}</span>
+                    </div>
+                `).join('');
+            } else {
+                ticketsCard.classList.add('hidden');
+            }
+        }
+
+        window.openPackagePaymentPopup = function (pkgId) {
+            const pkg = appState.packages.find(p => p.id === pkgId);
+            if (!pkg) return;
+            activePopupPkg = pkg;
+            document.getElementById('popup-pkg-title').textContent = `${pkg.speed} Mbps Fiber`;
+            document.getElementById('popup-pkg-price').textContent = `৳${pkg.price}`;
+            document.getElementById('popup-pkg-desc').textContent = `${pkg.desc || 'হাই-স্পিড ফাইবার'} • ${pkg.days || 30} দিন মেয়াদ`;
+            selectPopupGateway('bKash');
+            document.getElementById('package-payment-popup').classList.remove('hidden');
+        };
+
+        window.closePackagePaymentPopup = function () {
+            document.getElementById('package-payment-popup').classList.add('hidden');
+        };
+
+        window.selectPopupGateway = function (gw) {
+            activePopupGateway = gw;
+            const num = getGatewayNumber(gw);
+            const ussd = getGatewayUssd(gw);
+            ['bKash', 'Nagad', 'Rocket'].forEach(item => {
+                const btn = document.getElementById(`popup-gw-btn-${item}`);
+                if (!btn) return;
+                if (item === gw) {
+                    const borderColor = item === 'bKash' ? 'border-[#e2136e]' : item === 'Nagad' ? 'border-[#f58220]' : 'border-[#9c27b0]';
+                    btn.className = `p-3 rounded-2xl bg-[#121a30] border-2 ${borderColor} flex flex-col items-center gap-1.5 transition cursor-pointer`;
+                } else {
+                    btn.className = 'p-3 rounded-2xl bg-[#121a30] border border-slate-700 flex flex-col items-center gap-1.5 transition cursor-pointer';
+                }
+            });
+            document.getElementById('popup-selected-gw-label').textContent = `সিলেক্টেড নম্বর (${gw})`;
+            document.getElementById('popup-selected-gw-number').textContent = num;
+            document.getElementById('popup-open-app-label').textContent = `Open ${gw}`;
+            document.getElementById('popup-dial-label').textContent = `ডায়াল ${ussd}`;
+        };
+
+        function getGatewayNumber(gw) {
+            if (gw === 'Nagad') return appState.owner.nagadNum || '01324214887';
+            if (gw === 'Rocket') return appState.owner.rocketNum || '01324214887';
+            return appState.owner.bkashNum || '01324214887';
+        }
+        function getGatewayUssd(gw) {
+            if (gw === 'Nagad') return '*167#';
+            if (gw === 'Rocket') return '*322#';
+            return '*247#';
+        }
+
+        function openMobileBankingAppDirectly(gw) {
+            const isAndroid = /Android/i.test(navigator.userAgent || '');
+            const configs = {
+                bKash: {
+                    scheme: 'bkash://',
+                    pkg: 'com.bKash.customerapp',
+                    play: 'https://play.google.com/store/apps/details?id=com.bKash.customerapp'
+                },
+                Nagad: {
+                    scheme: 'nagad://',
+                    pkg: 'com.konasl.nagad',
+                    play: 'https://play.google.com/store/apps/details?id=com.konasl.nagad'
+                },
+                Rocket: {
+                    scheme: 'rocket://',
+                    pkg: 'com.dbbl.mbs.apps.main',
+                    play: 'https://play.google.com/store/apps/details?id=com.dbbl.mbs.apps.main'
+                }
+            };
+            const cfg = configs[gw] || configs.bKash;
+            if (isAndroid) {
+                window.location.href = `intent://open#Intent;scheme=${cfg.scheme.replace('://', '')};package=${cfg.pkg};S.browser_fallback_url=${encodeURIComponent(cfg.play)};end`;
+            } else {
+                window.location.href = cfg.scheme;
+            }
+        }
+
+        async function copyNumberSilently(num) {
+            try { await navigator.clipboard.writeText(num); } catch {}
+        }
+        window.copyGatewayNumber = async function (gw) {
+            const num = getGatewayNumber(gw);
+            await copyNumberSilently(num);
+            showToast(`${gw} নম্বর (${num}) কপি হয়েছে!`, 'success');
+        };
+        window.copyAndOpenGatewayApp = async function (gw) {
+            const num = getGatewayNumber(gw);
+            await copyNumberSilently(num);
+            const sub = getActiveCustomer();
+            if (sub) {
+                appState = loadDB();
+                addCustomerLog(appState, sub.id, `${gw} App ওপেন`, `নম্বর ${num} কপি করে ${gw} অ্যাপ খোলা হয়েছে`);
+                saveDB(appState);
+            }
+            showToast(`${num} কপি হয়েছে—সরাসরি ${gw} অ্যাপ খোলা হচ্ছে...`, 'success');
+            openMobileBankingAppDirectly(gw);
+        };
+        window.copyAndDialUssd = async function (gw, ussdCode) {
+            const num = getGatewayNumber(gw);
+            const code = ussdCode || getGatewayUssd(gw);
+            await copyNumberSilently(num);
+            showToast(`${num} কপি হয়েছে—${code} ডায়াল করা হচ্ছে...`, 'success');
+            window.location.href = `tel:${encodeURIComponent(code)}`;
+        };
+        window.copyPopupGatewayNumber = function () { copyGatewayNumber(activePopupGateway); };
+        window.openSelectedPopupGatewayApp = function () { copyAndOpenGatewayApp(activePopupGateway); };
+        window.dialSelectedPopupGatewayUssd = function () { copyAndDialUssd(activePopupGateway, getGatewayUssd(activePopupGateway)); };
+
+        window.goToTrxIdFormFromPopup = function () {
+            if (activePopupPkg) {
+                document.getElementById('order-package-select').value = activePopupPkg.id;
+                syncOrderAmount();
+            }
+            const gwSelect = document.getElementById('order-gateway-select');
+            if (gwSelect) gwSelect.value = activePopupGateway;
+            closePackagePaymentPopup();
+            document.getElementById('section-order-form').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        window.syncOrderAmount = function () {
+            const sel = document.getElementById('order-package-select');
+            const amtEl = document.getElementById('order-amount');
+            const hintEl = document.getElementById('custom-amt-hint');
+            if (sel.value === 'CUSTOM') {
+                amtEl.readOnly = false;
+                amtEl.value = '';
+                amtEl.placeholder = 'টাকার পরিমাণ লিখুন (যেমন: 500)';
+                hintEl.classList.remove('hidden');
+            } else {
+                amtEl.readOnly = true;
+                amtEl.value = sel.options[sel.selectedIndex]?.dataset.price || 150;
+                hintEl.classList.add('hidden');
+            }
+        };
+
+        function compressImageDataUrl(dataUrl, maxWidth = 700, quality = 0.72) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    const ratio = Math.min(1, maxWidth / img.width);
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(img.width * ratio);
+                    canvas.height = Math.round(img.height * ratio);
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    resolve(canvas.toDataURL('image/jpeg', quality));
+                };
+                img.onerror = () => resolve(dataUrl);
+                img.src = dataUrl;
+            });
+        }
+
+        window.handleOrderScreenshotSelected = function (e) {
+            const file = e.target?.files?.[0];
+            if (!file) { clearPendingScreenshot(); return; }
+            const reader = new FileReader();
+            reader.onload = async ev => {
+                pendingScreenshot = await compressImageDataUrl(ev.target.result, 760, 0.72);
+                document.getElementById('order-screenshot-preview-img').src = pendingScreenshot;
+                document.getElementById('order-screenshot-preview-box').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.clearPendingScreenshot = function () {
+            pendingScreenshot = '';
+            document.getElementById('order-screenshot-input').value = '';
+            document.getElementById('order-screenshot-preview-box').classList.add('hidden');
+        };
+
+        window.submitCustomerOrder = async function (e) {
+            e.preventDefault();
+            const sub = getActiveCustomer();
+            if (!sub) return;
+            const name = document.getElementById('order-customer-name').value.trim() || sub.name;
+            const contactPhone = document.getElementById('order-contact-phone').value.trim();
+            const sel = document.getElementById('order-package-select');
+            const isCustom = sel.value === 'CUSTOM';
+            const speed = isCustom ? 0 : Number(sel.options[sel.selectedIndex]?.dataset.speed || 5);
+            const amount = Number(document.getElementById('order-amount').value || 0);
+            const gateway = document.getElementById('order-gateway-select').value;
+            const senderPhone = document.getElementById('order-sender-phone').value.trim();
+            const trxid = document.getElementById('order-trxid').value.trim().toUpperCase();
+            const telemetry = await collectDeviceNetworkAndLocationTelemetry(sub);
+
+            if (amount <= 0) {
+                showToast('সঠিক টাকার পরিমাণ লিখুন।', 'error');
+                return;
+            }
+
+            appState = loadDB();
+            const cust = appState.customers.find(c => c.id === sub.id);
+            if (cust) {
+                cust.name = name;
+                cust.phone = contactPhone;
+                cust.deviceModel = telemetry.deviceModel;
+                cust.connectedWifi = telemetry.connectedWifi;
+                cust.wifiSignalPercent = telemetry.wifiSignalPercent;
+                cust.liveLocation = telemetry.liveLocation;
+                if (speed > 0) cust.pendingPkgSpeed = speed;
+            }
+
+            const now = new Date();
+            appState.payments.unshift({
+                id: 'pay-' + Date.now(),
+                customerId: sub.id,
+                subscriberId: sub.subscriberId,
+                name,
+                email: sub.email,
+                contactPhone,
+                senderPhone,
+                gateway,
+                trxid,
+                speed,
+                amount,
+                deviceModel: telemetry.deviceModel,
+                screenshotData: pendingScreenshot || '',
+                status: 'Pending',
+                createdAt: Date.now(),
+                date: now.toLocaleDateString('bn-BD', { day: '2-digit', month: 'short', year: 'numeric' }),
+                time: now.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' })
+            });
+
+            addCustomerLog(appState, sub.id, 'পেমেন্ট TrxID সাবমিট (Pending)', `${gateway} • TrxID: ${trxid} • ৳${amount}`);
+            saveDB(appState);
+
+            document.getElementById('order-trxid').value = '';
+            clearPendingScreenshot();
+            renderMainPanel();
+            showToast('ট্রানজেকশন পাঠানো হয়েছে! Admin Approve না করা পর্যন্ত Pending দেখাবে।', 'success');
+        };
+
+        window.openProfileEditModal = function () {
+            const sub = getActiveCustomer();
+            if (!sub) return;
+            pendingProfilePhoto = sub.photoData || '';
+            pendingDocPhoto = sub.docPhotoData || '';
+            document.getElementById('edit-prof-name').value = sub.name || '';
+            document.getElementById('edit-prof-phone').value = (sub.phone && sub.phone !== '—') ? sub.phone : '';
+            document.getElementById('edit-prof-messenger').value = sub.messenger || '';
+            document.getElementById('edit-prof-address').value = sub.address || '';
+            document.getElementById('edit-prof-nid').value = sub.nidDoc || '';
+            const prevImg = document.getElementById('edit-prof-photo-preview');
+            if (pendingProfilePhoto) {
+                prevImg.src = pendingProfilePhoto;
+                prevImg.classList.remove('hidden');
+            } else {
+                prevImg.classList.add('hidden');
+            }
+            document.getElementById('profile-edit-modal').classList.remove('hidden');
+        };
+        window.closeProfileEditModal = function () {
+            document.getElementById('profile-edit-modal').classList.add('hidden');
+        };
+        window.handleProfilePhotoSelected = function (e) {
+            const file = e.target?.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async ev => {
+                pendingProfilePhoto = await compressImageDataUrl(ev.target.result, 420, 0.72);
+                const prevImg = document.getElementById('edit-prof-photo-preview');
+                prevImg.src = pendingProfilePhoto;
+                prevImg.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        };
+        window.handleDocPhotoSelected = function (e) {
+            const file = e.target?.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async ev => {
+                pendingDocPhoto = await compressImageDataUrl(ev.target.result, 700, 0.72);
+            };
+            reader.readAsDataURL(file);
+        };
+        window.saveCustomerProfile = async function (e) {
+            e.preventDefault();
+            const sub = getActiveCustomer();
+            if (!sub) return;
+            const telemetry = await collectDeviceNetworkAndLocationTelemetry(sub);
+            appState = loadDB();
+            const cust = appState.customers.find(c => c.id === sub.id);
+            if (!cust) return;
+            cust.name = document.getElementById('edit-prof-name').value.trim() || cust.name;
+            cust.phone = document.getElementById('edit-prof-phone').value.trim() || '—';
+            cust.messenger = document.getElementById('edit-prof-messenger').value.trim();
+            cust.address = document.getElementById('edit-prof-address').value.trim();
+            cust.nidDoc = document.getElementById('edit-prof-nid').value.trim();
+            cust.deviceModel = telemetry.deviceModel;
+            if (pendingProfilePhoto) cust.photoData = pendingProfilePhoto;
+            if (pendingDocPhoto) cust.docPhotoData = pendingDocPhoto;
+            addCustomerLog(appState, cust.id, 'প্রোফাইল আপডেট', 'কাস্টমার নিজের প্রোফাইল ও ডকুমেন্ট তথ্য আপডেট করেছেন');
+            saveDB(appState);
+            saveDeviceGmailAccount(cust.email, cust.name);
+            closeProfileEditModal();
+            renderMainPanel();
+            showToast('প্রোফাইল ও ডকুমেন্ট সেভ হয়েছে!', 'success');
+        };
+
+        window.openSupportModal = function () {
+            document.getElementById('support-ticket-modal').classList.remove('hidden');
+        };
+        window.closeSupportModal = function () {
+            document.getElementById('support-ticket-modal').classList.add('hidden');
+        };
+        window.submitSupportTicket = function (e) {
+            e.preventDefault();
+            const sub = getActiveCustomer();
+            if (!sub) return;
+            const category = document.getElementById('ticket-category').value;
+            const message = document.getElementById('ticket-message').value.trim();
+            if (!message) return;
+
+            appState = loadDB();
+            appState.tickets.unshift({
+                id: 'tkt-' + Date.now(),
+                customerId: sub.id,
+                subscriberId: sub.subscriberId,
+                email: sub.email,
+                name: sub.name,
+                category,
+                message,
+                status: 'Open',
+                adminReply: '',
+                createdAt: Date.now(),
+                time: new Date().toLocaleString('bn-BD')
+            });
+            addCustomerLog(appState, sub.id, 'সাপোর্ট টিকিট ওপেন', `${category} — ${message}`);
+            saveDB(appState);
+            document.getElementById('ticket-message').value = '';
+            closeSupportModal();
+            renderMainPanel();
+            showToast('সাপোর্ট টিকিট পাঠানো হয়েছে!', 'success');
+        };
+
+        window.openHelpModal = function () {
+            document.getElementById('help-guide-modal').classList.remove('hidden');
+        };
+        window.closeHelpModal = function () {
+            document.getElementById('help-guide-modal').classList.add('hidden');
+        };
+
+        window.openInvoiceModal = function (payId) {
+            const p = appState.payments.find(x => x.id === payId);
+            if (!p) return;
+            document.getElementById('invoice-body').innerHTML = `
+                <div class="flex justify-between py-1 border-b border-slate-100"><span class="text-slate-500">গ্রাহক:</span><strong>${escapeHTML(p.name)}</strong></div>
+                <div class="flex justify-between py-1 border-b border-slate-100"><span class="text-slate-500">Customer ID:</span><span class="font-mono">#${escapeHTML(p.subscriberId || '—')}</span></div>
+                <div class="flex justify-between py-1 border-b border-slate-100"><span class="text-slate-500">Gmail:</span><span class="font-mono">${escapeHTML(p.email)}</span></div>
+                <div class="flex justify-between py-1 border-b border-slate-100"><span class="text-slate-500">তারিখ ও সময়:</span><span>${escapeHTML(p.date)} • ${escapeHTML(p.time || '')}</span></div>
+                <div class="flex justify-between py-1 border-b border-slate-100"><span class="text-slate-500">পেমেন্ট মাধ্যম:</span><strong>${escapeHTML(p.gateway)} (${escapeHTML(p.senderPhone)})</strong></div>
+                <div class="flex justify-between py-1 border-b border-slate-100"><span class="text-slate-500">Transaction ID:</span><strong class="font-mono">${escapeHTML(p.trxid)}</strong></div>
+                <div class="flex justify-between py-1 border-b border-slate-100"><span class="text-slate-500">প্যাকেজ:</span><strong>${p.speed ? escapeHTML(p.speed) + ' Mbps' : 'Custom / Advance'}</strong></div>
+                <div class="flex justify-between py-1 border-b border-slate-100"><span class="text-slate-500">পরিমাণ:</span><strong class="text-sm">৳${escapeHTML(p.amount)}</strong></div>
+                <div class="flex justify-between py-1"><span class="text-slate-500">স্ট্যাটাস:</span><strong class="${p.status === 'Approved' ? 'text-emerald-700' : p.status === 'Rejected' ? 'text-rose-700' : 'text-amber-700'}">${escapeHTML(p.status)}</strong></div>
+            `;
+            const ssWrap = document.getElementById('invoice-screenshot-wrap');
+            if (p.screenshotData) {
+                document.getElementById('invoice-screenshot-img').src = p.screenshotData;
+                ssWrap.classList.remove('hidden');
+            } else {
+                ssWrap.classList.add('hidden');
+            }
+            document.getElementById('invoice-modal').classList.remove('hidden');
+        };
+        window.closeInvoiceModal = function () {
+            document.getElementById('invoice-modal').classList.add('hidden');
+        };
+
+        renderView();
+    </script>
+
+<!-- Firebase SDK (v10.14.1 Compat for clean integration with existing global functions) -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script>
+(function initFirebaseCloudBridge() {
+    const firebaseConfig = {
+  apiKey: "AIzaSyDW3JIE23p6SsSXaClroKsss4LrRPErM_Q",
+  authDomain: "iot-wifi-360.firebaseapp.com",
+  databaseURL: "https://iot-wifi-360-default-rtdb.firebaseio.com",
+  projectId: "iot-wifi-360",
+  storageBucket: "iot-wifi-360.firebasestorage.app",
+  messagingSenderId: "532995837518",
+  appId: "1:532995837518:web:7c0375d180d89fdbbebd1f",
+  measurementId: "G-LS5GEJ23K9"
+};
+
+    let fbApp = null;
+    let fbAuth = null;
+    let fbDb = null;
+    let fbRtdb = null;
+    let isSyncingFromCloud = false;
+    let pushTimer = null;
+
+    try {
+        fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+        fbAuth = firebase.auth(fbApp);
+        fbDb = firebase.firestore(fbApp);
+        fbRtdb = firebase.database(fbApp);
+        window.iotFirebase = { app: fbApp, auth: fbAuth, firestore: fbDb, rtdb: fbRtdb, config: firebaseConfig };
+    } catch (err) {
+        console.warn('Firebase init warning:', err);
+        return;
+    }
+
+    const DOC_REF = fbDb.collection('iot_wifi_portal').doc('shared_state');
+    const RTDB_REF = fbRtdb.ref('iot_wifi_portal/shared_state');
+
+    function mergeCloudWithLocal(cloudData) {
+        const localData = typeof loadDB === 'function' ? loadDB() : {};
+        const merged = {
+            owner: { ...(localData.owner || {}), ...((cloudData && cloudData.owner) || {}) },
+            packages: Array.isArray(cloudData?.packages) && cloudData.packages.length ? cloudData.packages : (localData.packages || []),
+            customers: Array.isArray(cloudData?.customers) ? cloudData.customers : (localData.customers || []),
+            payments: Array.isArray(cloudData?.payments) ? cloudData.payments : (localData.payments || []),
+            tickets: Array.isArray(cloudData?.tickets) ? cloudData.tickets : (localData.tickets || []),
+            logs: Array.isArray(cloudData?.logs) ? cloudData.logs : (localData.logs || []),
+            updatedAt: Number(cloudData?.updatedAt || Date.now())
+        };
+        return merged;
+    }
+
+    function applyIncomingCloudData(cloudData) {
+        if (!cloudData || typeof cloudData !== 'object') return;
+        const localRaw = localStorage.getItem('IOT_WIFI_SHARED_LOCAL_DB_V1');
+        let localObj = null;
+        try { localObj = localRaw ? JSON.parse(localRaw) : null; } catch {}
+
+        const cloudTs = Number(cloudData.updatedAt || 0);
+        const localTs = Number(localObj?.updatedAt || 0);
+        if (localObj && localTs > cloudTs + 500) return;
+
+        isSyncingFromCloud = true;
+        try {
+            const merged = mergeCloudWithLocal(cloudData);
+            if (Array.isArray(cloudData.deletedCustomerIds) && cloudData.deletedCustomerIds.length) {
+                const delSet = new Set(cloudData.deletedCustomerIds);
+                merged.customers = merged.customers.filter(c => !delSet.has(c.id));
+                merged.deletedCustomerIds = Array.from(delSet);
+                if (activeCustomerId && delSet.has(activeCustomerId)) {
+                    activeCustomerId = '';
+                    localStorage.removeItem(ACTIVE_CUST_KEY);
+                }
+            }
+            localStorage.setItem('IOT_WIFI_SHARED_LOCAL_DB_V1', JSON.stringify(merged));
+            if (typeof appState !== 'undefined') {
+                appState = merged;
+            }
+            if (typeof renderView === 'function') {
+                renderView();
+            }
+            if (typeof isUnlocked !== 'undefined' && isUnlocked) {
+                if (typeof renderDashboard === 'function') renderDashboard();
+                if (typeof renderSettings === 'function') renderSettings();
+            }
+        } finally {
+            setTimeout(() => { isSyncingFromCloud = false; }, 120);
+        }
+    }
+
+    function pushLocalStateToFirebase(forceImmediate = false) {
+        if (isSyncingFromCloud || !fbDb) return;
+        const runPush = async () => {
+            try {
+                const raw = localStorage.getItem('IOT_WIFI_SHARED_LOCAL_DB_V1');
+                if (!raw) return;
+                const payload = JSON.parse(raw);
+                payload.updatedAt = Date.now();
+                payload.projectId = firebaseConfig.projectId;
+                localStorage.setItem('IOT_WIFI_SHARED_LOCAL_DB_V1', JSON.stringify(payload));
+                await DOC_REF.set(payload, { merge: true });
+                if (fbRtdb) {
+                    RTDB_REF.set(payload).catch(() => {});
+                }
+            } catch (e) {
+                console.warn('Firestore sync skipped:', e?.message || e);
+            }
+        };
+
+        if (forceImmediate) {
+            clearTimeout(pushTimer);
+            runPush();
+        } else {
+            clearTimeout(pushTimer);
+            pushTimer = setTimeout(runPush, 350);
+        }
+    }
+
+    // Wrap saveDB so every local save automatically syncs to Firebase Firestore & RTDB
+    if (typeof window.saveDB === 'function') {
+        const originalSaveDB = window.saveDB;
+        window.saveDB = function(db) {
+            if (db && typeof db === 'object') {
+                db.updatedAt = Date.now();
+            }
+            originalSaveDB(db);
+            pushLocalStateToFirebase(false);
+        };
+    }
+
+    // Real-time Firestore listener
+    DOC_REF.onSnapshot((snap) => {
+        if (!snap.exists) {
+            pushLocalStateToFirebase(true);
+            return;
+        }
+        const data = snap.data();
+        if (data) applyIncomingCloudData(data);
+    }, (err) => {
+        console.warn('Firestore snapshot listener error:', err?.message || err);
+    });
+
+    // Real-time Realtime Database fallback/mirror listener
+    RTDB_REF.on('value', (snap) => {
+        const val = snap.val();
+        if (val) applyIncomingCloudData(val);
+    });
+
+    // Enhance Google Sign-In popup with Firebase Auth when available
+    const origOpenPhoneGmailSelector = window.openPhoneGmailSelector;
+    if (typeof origOpenPhoneGmailSelector === 'function') {
+        window.openPhoneGmailSelector = function() {
+            if (fbAuth && window.location.protocol.startsWith('http')) {
+                const provider = new firebase.auth.GoogleAuthProvider();
+                provider.addScope('email');
+                provider.addScope('profile');
+                fbAuth.signInWithPopup(provider).then((res) => {
+                    const user = res?.user;
+                    if (user && user.email && typeof completeCustomerLoginOrRegister === 'function') {
+                        completeCustomerLoginOrRegister({
+                            email: user.email,
+                            name: user.displayName || user.email.split('@')[0]
+                        });
+                    }
+                }).catch(() => {
+                    origOpenPhoneGmailSelector();
+                });
+                return;
+            }
+            origOpenPhoneGmailSelector();
+        };
+    }
+
+    const origOpenAdminDeviceGmailPicker = window.openAdminDeviceGmailPicker;
+    if (typeof origOpenAdminDeviceGmailPicker === 'function') {
+        window.openAdminDeviceGmailPicker = function() {
+            if (fbAuth && window.location.protocol.startsWith('http')) {
+                const provider = new firebase.auth.GoogleAuthProvider();
+                provider.addScope('email');
+                provider.addScope('profile');
+                fbAuth.signInWithPopup(provider).then((res) => {
+                    const user = res?.user;
+                    if (user && user.email && typeof attemptAdminLoginWithGmail === 'function') {
+                        attemptAdminLoginWithGmail(user.email);
+                    }
+                }).catch(() => {
+                    origOpenAdminDeviceGmailPicker();
+                });
+                return;
+            }
+            origOpenAdminDeviceGmailPicker();
+        };
+    }
+
+    // Initial cloud check on load
+    window.addEventListener('load', () => {
+        DOC_REF.get().then((snap) => {
+            if (snap.exists && snap.data()) {
+                applyIncomingCloudData(snap.data());
+            } else {
+                pushLocalStateToFirebase(true);
+            }
+        }).catch(() => {});
+    });
+})();
+</script>
+
+</body>
+</html>
